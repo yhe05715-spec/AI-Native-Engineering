@@ -1,132 +1,81 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="One Codex Skill for full-stack development. Follow a real change from request to QA evidence.">
 <title>AI-Native-Engineering · Codex Skill</title>
-<style>
-*{box-sizing:border-box}
-:root{--blue:#244cee;--ink:#14203a;--muted:#506078;--line:#d9e0ec}
-body{overflow-wrap:anywhere;margin:0;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fafbfd}
-main,header,footer{width:min(1140px,90%);margin:auto}
-header,nav,.brand,footer,.actions,.terminal,.row{display:flex;align-items:center;gap:24px}
-header,footer,.terminal,.row{justify-content:space-between}
-header{height:83px;border-bottom:1px solid var(--line)}
-.brand{font-size:20px;font-weight:750;gap:11px;letter-spacing:-.6px}
-a{color:inherit;text-decoration:none}
-nav,footer{font-size:14px;color:var(--muted)}
-nav a:hover,footer a:hover{color:var(--blue);text-decoration:underline}
-.hero,.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%}
-.hero{padding:64px 0 74px}
-small,code,.label{font:600 13px/1.65 Consolas,monospace}
-small,.label{color:var(--blue);letter-spacing:1.4px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(38px,4.32vw,65px);line-height:1.22;letter-spacing:-.045em;margin:22px 0}
-h1 span{color:var(--blue)}
-p{color:var(--muted);max-width:32em}
-.hero p{font-size:17px;max-width:27em}
-.actions{margin-top:32px;gap:14px}
-.actions a,button{padding:11px 20px;border-radius:7px;font-weight:600;font-size:15px;border:1px solid #cad3e5;background:white;cursor:pointer}
-.actions a:first-child,button{background:var(--blue);color:white;border-color:var(--blue)}
-.actions a:hover,button:hover{box-shadow:0 3px 10px #192ead33;transform:translateY(-1px)}
-figure{margin:0;background:radial-gradient(#c6d1ec 1px,transparent 1px) center/16px 16px;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 96%,transparent)}
-figure svg{display:block;width:100%}
-section:not(.hero){padding:54px 0 62px;border-top:1px solid var(--line)}
-h2{font-size:32px;letter-spacing:-1px;margin:6px 0 24px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-article{border-top:2px solid #b6c8ff;padding:16px 0}
-article b{color:var(--blue);font:600 15px Consolas,monospace}
-h3{font-size:20px;margin:6px 0}
-article p,details p{font-size:15px}
-pre,.terminal{background:#111e39;color:#eaf0ff;border-radius:12px;padding:25px;overflow:auto;font:15px/2 Consolas,monospace;margin:0}
-pre span{color:#9cbbff}
-.split>*{min-width:0}
-details{border-bottom:1px solid var(--line);padding:13px 0}
-summary{cursor:pointer;font-weight:600}
-details p{margin:8px 0}
-.terminal{margin:20px 0 14px;gap:12px;padding:16px 20px}
-code{font-size:16px;overflow-wrap:anywhere}
-button{flex-shrink:0}
-#start p{max-width:55em}
-blockquote{margin:18px 0 0;border-left:3px solid var(--blue);background:#eef3ff;padding:17px 22px}
-footer{border-top:1px solid var(--line);padding:26px 0}
-@media(max-width:850px){.hero,.split{grid-template-columns:1fr;gap:25px}.hero{padding:45px 0 30px}figure{width:min(100%,480px);margin:auto}.steps{grid-template-columns:1fr 1fr}header{height:auto;padding:16px 0;flex-wrap:wrap;gap:6px}h1{font-size:clamp(30px,7.5vw,52px)}nav{gap:20px}section:not(.hero){padding:34px 0}.brand{font-size:18px}pre{font-size:13px;padding:15px}.terminal{flex-wrap:wrap}code{font-size:14px}h2{font-size:26px}}
-@media(max-width:500px){.steps{grid-template-columns:1fr;gap:0}.actions a{padding:10px 14px}footer{font-size:12px}}
-
-#docs{display:grid;grid-template-columns:minmax(240px,32%) minmax(0,1fr);gap:18px;margin:24px 0}
-#docs aside{background:#edf2fc;padding:16px;border-radius:12px}
-#docs button{background:none;border:none;text-align:left;color:var(--ink);display:block;width:100%;font:14px/1.6 Consolas,monospace;padding:5px 10px}
-#docs button[aria-pressed=true]{background:var(--blue);color:white}
-#docs summary{font-size:15px}
-#docs details{padding:6px 0}
-#reader{border:1px solid var(--line);border-radius:12px;padding:22px;background:white;min-width:0}
-#reader p{margin:12px 0;max-width:none;color:var(--ink)}
-#reader a{color:var(--blue);text-decoration:underline}
-#reader{overflow:auto}#reader pre{white-space:pre-wrap;padding:10px}#reader table{font-size:14px;border-collapse:collapse;width:100%}
-#reader td,#reader th{padding:6px;border:1px solid var(--line);text-align:left}
-#reader h2{font-size:23px;line-height:1.4}
-@media(max-width:750px){#docs{grid-template-columns:1fr}#reader{padding:12px}}
-nav,.actions{flex-wrap:wrap}.terminal code{white-space:pre-wrap}#start h3{margin-top:24px}#start p{max-width:100%}#start a{color:var(--blue)}
-</style>
-<header id="top">
-<a class="brand" href="#top"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="#244cee" d="M0 9 16 0 32 9 16 18ZM0 17l5-3 11 6 11-6 5 3-16 9ZM0 25l5-3 11 6 11-6 5 3-16 9Z"/></svg>AI-Native-Engineering</a>
-<nav><a href="#method">Workflow</a><a href="#structure">Example</a><a href="#start">Get started</a><a href="index.html" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
-</header>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site/guide.css">
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 32V9l10-5 9 13V9l10-5v24l-10 6-9-14v8Z" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" fill="#ffd156"/><path d="M13 4v16m9-3v17M3 9l10 15" stroke="currentColor" stroke-width="2.3"/></svg>AI-Native-Engineering</a>
+<nav><a href="#start">Quick start</a><a href="#case">Case files</a><a href="#guide">FAQ</a></nav>
+<a class="language" href="index.html" hreflang="zh-CN"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>简体中文</a>
+</div></header>
 <main>
-<section class="hero">
-<div><small>AI-NATIVE-ENGINEERING</small>
-<h1>From Intent to<br>Production, <span>with AI.</span></h1>
-<p>Turn a feature request into working software with one Codex Skill. AI-Native-Starter connects engineering practices, focused QA and runnable tools to keep quality visible and AI usage in check.</p>
-<div class="actions"><a href="#start">Get started →</a><a href="#structure">See TaskBoard</a></div></div>
-<figure>
-<svg viewBox="0 0 540 430" role="img" aria-label="Requirements, contract and verification">
-<defs>
-<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#608aff"/><stop offset="1" stop-color="#153fe4"/></linearGradient>
-<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#9cb5fa"/></pattern>
-<g id="plate" stroke="#315be7" stroke-width="1.5" stroke-linejoin="round"><path d="M-162 0V13L0 94 162 13V0" fill="#c0d2ff"/><path d="M0 81V94L162 13V0Z" fill="#91aeff"/><path d="M-162 0 0-81 162 0 0 81Z" fill="#edf3ff"/></g>
-</defs>
-<g transform="translate(211 0)">
-<path d="M-162 99V319M162 99V319M0 180V400" stroke="#4469f1" stroke-dasharray="4 5"/>
-<use href="#plate" y="319"/>
-<g transform="matrix(1 .5 -1 .5 0 319)"><rect x="-80" y="-80" width="160" height="160" fill="url(#grid)"/><circle r="43" fill="#fff" stroke="#244cee" stroke-width="3"/><path d="M-20 19 3 25 19-24" stroke="#244cee" stroke-width="8" fill="none"/></g>
-<g transform="translate(0 209)" stroke="#173dd6" stroke-linejoin="round"><path d="M-162 0V14L0 95 162 14V0" fill="#1835c0"/><path d="M-162 0 0-81 162 0 0 81Z" fill="url(#blue)"/>
-<g transform="matrix(1 .5 -1 .5 0 0)" fill="none" stroke="#fff" stroke-width="4"><rect x="-57" y="-20" width="40" height="40" rx="7"/><rect x="17" y="-20" width="40" height="40" rx="7"/><path d="M-17 0H17M-37-20V-50H37V-20M-37 20V50H37V20"/></g></g>
-<use href="#plate" y="99"/>
-<g transform="matrix(1 .5 -1 .5 0 99)" stroke="#315be7"><rect x="-46" y="-58" width="92" height="116" rx="5" fill="white" stroke-width="2"/><path d="M-28-34H8M-28-10H28M-28 8H28M-28 26H14" stroke-width="6"/></g></g>
-<path d="M362 99H405M362 209H405M362 319H405" stroke="#244cee"/>
-<g fill="#244cee"><circle cx="362" cy="99" r="4"/><circle cx="362" cy="209" r="4"/><circle cx="362" cy="319" r="4"/></g>
-<g fill="#14203a" font-size="17" font-weight="bold"><text x="413" y="105">Spec</text><text x="413" y="215">Contract</text><text x="413" y="325">Verify</text></g>
-</svg></figure>
+<div class="hero wrap">
+<div class="intro">
+<div class="eyebrow"><i></i> AI-NATIVE-STARTER <span>/</span> CODEX SKILL</div>
+<h1>From Intent to<br>Production, <span class="mark">with AI.</span></h1>
+<p>One Codex Skill for solo developers. Build both sides of a feature in the same session, let QA verify it, then review the evidence before accepting the change.</p>
+<div class="actions"><a class="primary" href="#start">Install Skill <span>↘</span></a><a class="ghost" href="#case">Explore the case <span>→</span></a></div>
+</div>
+<div class="demo">
+<div class="folder">
+<div class="tab">003 / TASKBOARD</div>
+<div class="card">
+<div class="demo-top"><strong>Tasks</strong><button id="reset" title="Reset demo"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 2 8"/></svg>Reset</button></div>
+<div class="controls"><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" id="filter" aria-label="Filter tasks" placeholder="Try typing A"></label>
+<button id="sort" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 3v18m-4-4 4 4 4-4M17 21V3m-4 4 4-4 4 4"/></svg><span>Newest first</span></button></div>
+<ol id="list" aria-live="polite"></ol>
+<a href="#case" id="inspect"><span><i></i> AC-06</span> Inspect the evidence <b>↗</b></a>
+</div></div>
+<div class="hint"><svg viewBox="0 0 69 27"><path d="M2 5c12 21 49 20 64-1m-14 2 14-2-1 13"/></svg>Try filtering, then switch the order</div>
+</div></div>
+<div class="band"><div class="wrap sequence">
+<div><small>01 / YOU</small><h3>Describe the outcome</h3><p>Who needs it? What should they see?</p></div>
+<div><small>02 / LEAD</small><h3>Build both sides</h3><p>One session owns the spec, API, UI and server.</p></div>
+<div><small>03 / QA</small><h3>Test the change</h3><p>Check each criterion and report observations.</p></div>
+<div><small>04 / LEAD</small><h3>Review the evidence</h3><p>Fix failures, retest and state any gaps.</p></div>
+</div></div>
+<section id="start" class="wrap">
+<div class="eyebrow">01 / QUICK START</div>
+<h2>Install once. Pick your projects.</h2>
+<div class="setup"><div class="directions">
+<h3>Give Codex the Skill</h3>
+<p>Use Python 3.9+. Extract the Skill ZIP into <code>~/.codex/skills/</code> or <code>$CODEX_HOME/skills/</code> if configured. Keep hidden files.</p>
+<p>Restart Codex and type <code>$ai-native-engineering</code> in a new project to check discovery.</p>
+<details><summary>Working from a repository download?</summary><p>Open the repository in Codex and copy the install prompt. You only need the <a href="engineering-template/ai-native-engineering/SKILL.md">ai-native-engineering</a> folder. Check for existing files before replacing them.</p></details>
+</div>
+<div class="prompt"><div class="switch" id="prompts"><button>Install</button><button>First request</button><button>Next change</button></div>
+<div class="terminal"><code id="command"></code><button id="copy">Copy prompt</button></div>
+<p id="note" aria-live="polite"></p></div>
+</div></section>
+<section id="case" class="wrap">
+<div class="eyebrow">02 / FIELD NOTES</div>
+<h2>What does a verified change look like?</h2>
+<p>Follow one iteration from requirements to implementation tasks and observed results. The English view summarizes the original Chinese case files.</p>
+<div class="explorer">
+<aside aria-label="Iteration ledger">
+<div class="path">TaskBoard / docs</div>
+<div id="iterations"></div>
+<details><summary>File tree</summary><pre id="tree"></pre></details>
+</aside>
+<div class="sheet"><div class="switch" id="pages"></div>
+<article id="reader"></article>
+<div class="source"><code id="filename"></code><a id="raw">Source (ZH) ↗</a></div></div>
+</div>
 </section>
-<section id="start"><small>01 / QUICK START</small><h2>One Skill, one main session</h2>
-<h3>1. Install</h3><p>Use Python 3.9+. Extract the Skill ZIP into <code>~/.codex/skills/</code> or copy the entire <code>engineering-template/ai-native-engineering</code> folder there. For a custom Codex home, use <code>$CODEX_HOME/skills/</code>. Keep hidden files. <a href="README.en.md">Read the guide ↗</a></p>
-<h3>2. Try your first request</h3><p>Restart Codex, open an empty folder and type <code>$ai-native-engineering</code>. If it is missing, check that the skill folder contains SKILL.md directly.</p>
-<div class="terminal"><code id="cmd">$ai-native-engineering Start an English project here. Build a task list with HTML, Python and SQLite. Allow one QA agent to verify blank titles and persistence after refresh. Lead makes the final acceptance decision.</code><button id="copy" aria-live="polite">Copy prompt</button></div>
-<h3>3. Check the evidence</h3><p>Open docs/README.md and follow the first iteration to acceptance.md. Check what ran, what failed and what Lead accepted. Ask “Add a title filter” to start the next iteration.</p>
-<details><summary>Generate the template without installing</summary><code>python engineering-template/init.py ../MyPlatform --lang en</code></details></section>
-<section id="method"><small>02 / WORKFLOW</small><h2>Who does what?</h2><div class="steps">
-<article><b>01 / LEAD</b><h3>Set the criteria</h3><p>Describe what users should see, including failure cases. Agree on the API before coding.</p></article>
-<article><b>02 / BUILD</b><h3>Build both sides</h3><p>The same Codex session implements the UI and server using a shared contract.</p></article>
-<article><b>03 / QA</b><h3>Verify changes</h3><p>One authorized QA agent tests the changed scope. If delegation is unavailable, Lead reports self-testing.</p></article>
-<article><b>04 / ACCEPT</b><h3>Review evidence</h3><p>Lead checks results, fixes failures and records a decision for each criterion. Preserve retest history.</p></article></div></section>
-<section id="structure"><small>03 / CASE STUDY</small><h2>TaskBoard in three iterations</h2>
-<p>Each entry in docs/README.md links to four documents in one numbered folder.</p>
-<pre>docs/specs/001-create/
-├── spec.md         User outcomes
-├── plan.md         Design and tradeoffs
-├── tasks.md        Deliverables and IDs
-└── acceptance.md   Evidence and decision</pre>
-<details open><summary>001 · Create tasks · Verified locally</summary><p>Reject blank titles and preserve saved tasks. The browser and local API checks covered creation, invalid input and persistence after restart.</p></details>
-<details><summary>002 · Filter by title · Verified locally</summary><p>Match titles locally without changing the API. Searching for dEMo found Demo, zzz returned no matches, and clearing the search restored both records.</p></details>
-<details><summary>003 · Change sort order · Proposed</summary><p>Keep the current filter while switching between oldest and newest first. No implementation or passing result has been recorded.</p></details>
-<p><a href="index.html#structure">Explore all original documents in Chinese ↗</a></p>
-<details><summary>Run the local demo (Chinese UI)</summary><code>python examples/TaskBoard/TaskBoardServer/server.py</code><p>Open http://127.0.0.1:8765 in your browser.</p></details></section></main>
-<footer>AI-Native-Engineering · MIT License<a href="#top">Back to top ↑</a></footer>
-<script>
-const btn=document.querySelector('#copy'), cmd=document.querySelector('#cmd');
-btn.onclick=async()=>{
- try{await navigator.clipboard.writeText(cmd.textContent);btn.textContent='Copied'}
- catch{const selection=window.getSelection();selection.selectAllChildren(cmd);btn.textContent='Copy manually'}
- setTimeout(()=>btn.textContent='Copy prompt',2500)
-}
-</script>
-</html>
+<section id="guide" class="wrap">
+<div class="eyebrow">03 / PRACTICE</div>
+<h2>What stays in your hands?</h2>
+<details><summary>Do I need to manage agents or models?</summary><p>Lead owns frontend and backend in the current session. Only QA is delegated, with permission. If unavailable, Lead discloses self-testing. Inherited models are the default.</p></details>
+<details><summary>When do I need four documents?</summary><p>Give a new outcome an iteration ID. Resume existing tasks for small fixes. Codex reads docs/README.md and updates a spec, plan, task list and acceptance record. The checker finds missing links and evidence. Lead judges whether results meet the criteria.</p></details>
+<details><summary>Will it deploy or affect my other projects?</summary><p>No. Only selected projects receive the files. Production actions require separate authorization. The interactive preview uses three in-memory examples. Run the real TaskBoard from the repository root.</p><code>python examples/TaskBoard/TaskBoardServer/server.py</code><p>http://127.0.0.1:8765/?lang=en</p></details>
+</section>
+</main>
+<footer class="wrap"><span>AI-Native-Engineering · MIT</span><a href="README.en.md">README ↗</a><a href="#top">Back to top ↑</a></footer>
+<script src="site/cases.js"></script><script src="site/guide.js"></script>
+</body></html>

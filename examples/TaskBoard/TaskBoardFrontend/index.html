@@ -1,46 +1,113 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>TaskBoard · 任务清单</title>
 <style>
-body{background:#f5f7ff;color:#14203a;font:16px/1.7 system-ui;margin:10vh auto;padding:0 5%;max-width:580px}
-small{color:#244cee;font-weight:700}form{display:flex;gap:10px}input,button,li{font:inherit;padding:12px;border:1px solid #dce2ef;border-radius:9px;background:white}
-input{flex:1;min-width:0}button{background:#244cee;color:white;cursor:pointer}ul{list-style:none;padding:0}li{margin:8px 0;overflow-wrap:anywhere}button:disabled{opacity:.6}
+*{box-sizing:border-box}
+body{background:#f8f8f4;color:#1c2825;font:16px/1.6 system-ui,sans-serif;margin:9vh auto;padding:0 20px;max-width:710px}
+header,form,.controls{display:flex;align-items:center;gap:12px;justify-content:space-between}
+small{font:600 13px monospace;color:#346556;letter-spacing:1px}
+h1{margin:28px 0 16px;font-size:36px}
+form,input,select,button,li{border-radius:8px;font:inherit}
+input,select,button{padding:11px;border:1px solid #d3dbd4;background:white;color:inherit}
+input{min-width:0;flex:1}
+button{background:#174e41;color:white;cursor:pointer;padding-inline:18px}
+button:disabled{opacity:.6}
+header button{font-size:13px;padding:4px 10px;background:white;color:inherit}
+.controls{margin-top:28px}
+select{max-width:46%}
+ul{list-style:none;margin:0;padding:0}
+li{padding:15px 0;border-bottom:1px solid #dce1d9;overflow-wrap:anywhere}
+li:before{content:"";display:inline-block;background:#5b8c76;border-radius:50%;width:7px;height:7px;margin:0 14px 3px 2px}
+#status{color:#48665d;font-size:14px}
+:focus-visible{outline:3px solid #539784;outline-offset:2px}
 </style>
-<small>TASKBOARD　 /　AI-NATIVE ENGINEERING</small><h1>任务清单</h1>
-<form><input aria-label="任务标题" placeholder="下一件要做的事" maxlength="100" required><button>添加任务</button></form>
-<input type="search" aria-label="筛选任务" placeholder="筛选任务" style="margin-top:18px;width:100%;box-sizing:border-box"><p role="status">加载中…</p><ul></ul>
+</head>
+<body>
+<header><small>TASKBOARD / 003</small><button id="language" type="button">English</button></header>
+<main>
+<h1>任务清单</h1>
+<form><input id="title" maxlength="100" required><button id="submit">添加任务</button></form>
+<div class="controls">
+<input type="search" id="filter" autocomplete="off">
+<select id="order" autocomplete="off"><option value="new">最新优先</option><option value="old">最早优先</option></select>
+</div>
+<p id="status" role="status"></p>
+<ul></ul>
+</main>
 <script>
-const form=document.querySelector('form'),input=form.querySelector('input'),msg=document.querySelector('p'),list=document.querySelector('ul');
-const search=document.querySelector('[type=search]');
-let allTasks=[];
-function render(){
- const term=search.value.trim().toLowerCase();
- const tasks=allTasks.filter(task=>task.title.toLowerCase().includes(term));
- list.replaceChildren(...tasks.map(task=>{const li=document.createElement('li');li.textContent=task.title;return li}));
- msg.textContent=tasks.length?'共 '+tasks.length+' 项任务':term?'没有匹配任务':'还没有任务，添加第一项吧。';
-}
-search.oninput=render;
-async function load(){
- search.disabled=true;
- try{
-  const response=await fetch('/tasks');
-  if(!response.ok) throw Error();
-  allTasks=await response.json();render();search.disabled=false;
-
-
- }catch{msg.textContent='列表加载失败，请刷新。'}
-}
-form.onsubmit=async e=>{
- e.preventDefault();
- const title=input.value.trim();
- if(!title){msg.textContent='标题不能为空';return}
- form.querySelector('button').disabled=input.disabled=true;
- try{
-  const response=await fetch('/tasks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title})});
-  if(!response.ok)throw Error();
-  input.value='';search.value='';await load();
- }catch{msg.textContent='提交未确认，请刷新列表后重试。'}
- finally{form.querySelector('button').disabled=input.disabled=false}
+const $ = selector => document.querySelector(selector);
+const title = $('#title'), filter = $('#filter'), order = $('#order');
+const labels = {
+  zh: ['任务清单','任务标题','添加任务','筛选任务','创建顺序','最新优先','最早优先','还没有任务，添加第一项吧。','没有匹配任务','标题不能为空','列表加载失败，请刷新。','提交未确认，请刷新列表后重试。','加载中…'],
+  en: ['Tasks','Task title','Add task','Filter tasks','Creation order','Newest first','Oldest first','Add your first task.','No matches','Enter a title.','Could not load tasks. Refresh to retry.','Save unconfirmed. Refresh before retrying.','Loading…']
 };
+let language = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+let tasks = [], notice = 12;
+function render() {
+  const text = labels[language];
+  document.documentElement.lang = language;
+  document.title = 'TaskBoard · ' + text[0];
+  $('h1').textContent = text[0];
+  $('#language').textContent = language === 'zh' ? 'English' : '简体中文';
+  $('#submit').textContent = text[2];
+  for (const [element, key] of [[title,1],[filter,3],[order,4]]) {
+    element.setAttribute('aria-label', text[key]);
+    if (element !== order) element.placeholder = text[key];
+  }
+  order.options[0].textContent = text[5];
+  order.options[1].textContent = text[6];
+  const term = filter.value.trim().toLowerCase();
+  const visible = tasks.filter(task => task.title.toLowerCase().includes(term));
+  const direction = order.value === 'old' ? 1 : -1;
+  visible.sort((a,b) => direction * (a.id - b.id));
+  $('ul').replaceChildren(...visible.map(task => {
+    const li = document.createElement('li');
+    li.textContent = task.title;
+    return li;
+  }));
+  const count = visible.length;
+  $('#status').textContent = notice ? text[notice] : !count ? text[term ? 8 : 7] :
+    language === 'zh' ? '共 '+count+' 项任务' : count+' task'+(count===1?'':'s');
+}
+async function load() {
+  filter.disabled = order.disabled = true;
+  try {
+    const response = await fetch('/tasks');
+    if (!response.ok) throw Error();
+    tasks = await response.json();
+    notice = 0;
+    filter.disabled = order.disabled = false;
+  } catch { notice = 10; }
+  render();
+}
+filter.oninput = order.onchange = () => {notice = 0; render()};
+$('#language').onclick = () => {
+  language = language === 'zh' ? 'en' : 'zh';
+  history.replaceState(null,'','?lang='+language);
+  render();
+};
+$('form').onsubmit = async event => {
+  event.preventDefault();
+  if (!title.value.trim()) {notice = 9; render(); return}
+  $('#submit').disabled = title.disabled = true;
+  try {
+    const response = await fetch('/tasks', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({title:title.value.trim()})
+    });
+    if (!response.ok) throw Error();
+    title.value = filter.value = '';
+    await load();
+  } catch {notice = 11; render()}
+  finally {$('#submit').disabled = title.disabled = false}
+};
+order.value = 'new';
+render();
 load();
-</script></html>
+</script>
+</body>
+</html>

@@ -1,47 +1,62 @@
-"""Generate an opt-in AI-Native-Starter workspace using only the standard library."""
+"""Install AI-Native-Starter project files. No external dependencies."""
 import argparse
-from pathlib import Path
 import re
+from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+# Only ship the public project files, even when a developer has run scripts locally.
+FILES = (
+    "AGENTS.md", "PROJECTFrontend/AGENTS.md", "PROJECTServer/AGENTS.md",
+    ".codex/config.toml", ".codex/agents/qa.toml", "contracts/openapi.yaml",
+    "docs/README.md", "docs/specs/_template.md",
+    "scripts/new_spec.py", "scripts/check_spec.py",
+)
+METADATA = {".git", ".gitignore", ".gitattributes", "readme", "readme.md",
+            "license", "license.md", "license.txt", ".editorconfig", ".ds_store"}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", type=Path, help="New or empty project directory")
-    parser.add_argument("--models", action="store_true", help="Use bundled Codex model IDs")
-    parser.add_argument("--lang", choices=("zh", "en"), default="zh", help="Project language")
+    parser.add_argument("target", type=Path)
+    parser.add_argument("--models", action="store_true", help="Opt in to preset Codex model IDs")
+    parser.add_argument("--lang", choices=("zh", "en"), default="zh")
+    parser.add_argument("--dry-run", action="store_true", help="List changes without writing files")
     args = parser.parse_args()
     en = args.lang == "en"
     target = args.target.resolve()
     name = target.name
-    if not re.fullmatch(r"[\w-]+", name):
-        parser.error("Use letters, digits, hyphens or underscores." if en else "项目名请使用字母、数字、中文、下划线或短横线。")
-    if target.exists() and (not target.is_dir() or any(p.name != ".git" for p in target.iterdir())):
-        parser.error("Choose a new or empty folder. No files written." if en else "目标非空或不是目录，未写入文件。请选择新目录。")
-
-    files = {}
-    base = ROOT.parent / "assets" / "template"
-    for source in base.rglob("*"):
+    if not re.fullmatch(r"[\w-][\w .-]*", name) or name.endswith((" ", ".")):
+        parser.error("Use a project folder name such as MyApp." if en else "请使用有效项目目录名，如 MyApp。")
+    if target.exists():
+        if not target.is_dir():
+            parser.error("Target is a file." if en else "目标是文件。")
+        conflicts = sorted(p.name for p in target.iterdir()
+                           if p.name.lower() not in METADATA or
+                           (p.name != ".git" and not p.is_file()))
+        if conflicts:
+            parser.error(("Existing project content, no files written: " if en else
+                          "发现已有项目内容，未写入文件。请核对 ") + ", ".join(conflicts))
+    changes = {}
+    for item in FILES:
+        source = ASSETS / "template" / item
+        if en and item.endswith(".md"):
+            source = ASSETS / "en" / item
         if not source.is_file():
-            continue
-        path = source.relative_to(base).as_posix().replace("PROJECT", name).removesuffix(".in")
-        translated = base.parent / "en" / source.relative_to(base)
-        if en and translated.is_file():
-            source = translated
-        content = source.read_text(encoding="utf-8").replace("{{project}}", name)
-        if path.endswith(".toml") and not args.models:
-            content = re.sub(r'(?m)^model = .*\n', '', content)
-        files[path] = content
-    if "AGENTS.md" not in files:
-        parser.error("Missing template assets." if en else "缺少 template 目录，请下载完整仓库。")
-    target.mkdir(parents=True, exist_ok=True)
-    for path, content in files.items():
-        dest = target / path
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        with dest.open("x", encoding="utf-8", newline="\n") as output:
-            output.write(content)
-    print(f"Created {len(files)} files. Open {target} in Codex." if en else f"已生成 {len(files)} 个文件。用 Codex 打开 {target}，描述第一个用户场景。")
+            parser.error(f"Missing asset / 缺少模板 {item}")
+        body = source.read_text(encoding="utf-8").replace("{{project}}", name)
+        if item.endswith(".toml") and not args.models:
+            body = re.sub(r"(?m)^model = .*\n", "", body)
+        changes[item.replace("PROJECT", name)] = body
+    if args.dry_run:
+        print(target, *changes, sep="\n")
+        return
+    for item, body in changes.items():
+        path = target / item
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("x", encoding="utf-8", newline="\n") as out:
+            out.write(body)
+    print(f"AI-Native-Starter · {target}")
+    print("Ready. Describe one user outcome in Codex." if en else "已初始化。现在可以直接描述第一项用户需求。")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path == "/":
+        if self.path.partition("?")[0] == "/":
             return self.reply(200, (ROOT / "TaskBoardFrontend/index.html").read_bytes(), True)
         if self.path != "/tasks":
             return self.reply(404, {"error": "not_found"})

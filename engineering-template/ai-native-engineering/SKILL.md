@@ -1,30 +1,34 @@
 ---
 name: ai-native-engineering
-description: "Explicit Codex entry for AI-Native-Starter. Initialize full-stack projects, plan numbered iterations, implement both ends in the main session, delegate verification to QA, and let Lead accept delivery. 显式调用，支持中文及英文初始化、规格迭代、开发、测试和验收。"
+description: "Set up AI-Native-Starter in a chosen full-stack project or continue a numbered change in Codex. 主会话负责前后端与验收，QA 独立验证。仅在用户显式调用时启用。"
 ---
 
-# AI-Native-Engineering · AI 原生软件工程
+# AI-Native-Engineering
 
-From Intent to Production, with AI.
+Match the user's language. One installation serves multiple opt-in projects. Do not install project Skills, alter global defaults, launch a team, or publish on initialization.
 
-Respond in the user's language. For new workspaces choose --lang zh for Chinese and --lang en for English unless explicitly requested otherwise. For existing projects keep the language of docs/README.md. Never install another Skill or change global settings.
+## Decide what the user wants
 
-## Start or resume / 初始化与接续
+- **Explain or review** — answer the question. Do not scaffold or implement.
+- **Initialize** — choose the requested workspace, not this Skill directory. If the project already has the ledger, working agreement and scripts, resume it. Preserve older workflows and custom files. Do not migrate them silently.
+- **Plan only** — record requirements and design within scope. Keep implementation and acceptance open.
+- **Build** — after setup, keep going in the same session. For a small fix reuse the matching task. A new user-visible capability gets a new number.
 
-- For explanations, answer without writing files. For design requests, stop at the requested design. For template-only requests, report generated files and stop.
-- Resolve the target against the user's workspace. If AGENTS.md and docs/README.md already exist, read them and continue the matching iteration. Never overwrite an existing project or silently migrate older conventions.
-- For a new folder, an empty directory or one containing only .git, run Python 3.9+ with absolute paths. Resolve the script relative to this SKILL.md. Use python3 when appropriate.
+## Bootstrap once
+
+Resolve the script relative to this SKILL.md. Use Python 3.9+ and the absolute target. Select zh or en from the request. Run the preview first if the folder contains files.
 
 ```sh
-python "<skill>/scripts/init.py" "<project>" --lang en
+python "<skill>/scripts/init.py" "<project>" --lang zh --dry-run
+python "<skill>/scripts/init.py" "<project>" --lang zh
 ```
 
-- Use --models only if requested and supported. Verify the project guidelines, frontend and server directories, contract, QA configuration and docs. Read the generated AGENTS.md immediately when implementation was requested. Newly written roles may not yet be loaded.
-- 中文用户可直接说“在当前空目录初始化中文项目并开发任务清单”。后续直接描述需求，继续使用同一个入口。
+Default to inherited models. Only request --models when the user wants the optional preset and both IDs are available. On a conflict, keep existing work, identify the conflicting paths and use a new target only when intended. Do not discard files to make setup pass.
 
-## One iteration / 单轮交付
+## Deliver one change
 
-1. Lead is the current Codex session. Read docs/README.md, then the relevant spec.md, plan.md and tasks.md. For a new iteration run python scripts/new_spec.py 001-create "Create tasks" with the actual unused number and localized title. Follow docs/specs/_template.md. Keep design separate from implementation.
-2. Lead implements both frontend and backend in this session. Agree on contracts before cross-layer edits. Use scripts for deterministic checks. Never delegate implementation or start separate frontend, backend or Ops agents.
-3. When authorized and available, delegate only verification to one QA agent. Supply the changed scope, task and acceptance IDs, reproduction steps and evidence required. If unavailable, run the same checks directly and disclose self-verification. Test only new or changed behavior. Preserve failed attempts and retest results.
-4. Lead inspects the diff and QA evidence against every applicable acceptance criterion. Repair failures and request targeted retests. Update tasks.md, acceptance.md and the ledger. Mark unverified or blocked conditions explicitly. Only Lead records the final acceptance decision. Release and external actions require their own authorization.
+Read the generated AGENTS.md and docs/README.md. Follow the project's working agreement, including its frontend and server rules. For new work, run `python scripts/new_spec.py short-slug "User outcome"` in the project; the script allocates the next ID. Prefer the user's number if specified. Reuse an existing matching iteration.
+
+Lead owns both implementations. At verification, hand only the changed scope to one QA when authorized. Supply the iteration path, task IDs, acceptance IDs, how to run it, and any prohibited side effects. Request commands, observed behavior, failures and untested scope. If the role is unavailable, use a single authorized general agent for QA or explicitly disclose Lead self-testing.
+
+Lead decides after reviewing evidence and running the project's scoped check. The check detects documentation gaps, not software correctness. Report the outcome, what was actually tested, remaining uncertainty and the path to acceptance.md. Distinguish local verification from production release.

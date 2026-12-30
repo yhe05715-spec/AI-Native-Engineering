@@ -6,7 +6,7 @@
 
 | 编号 | 目标 | 状态 | 影响范围 | 方案与证据 |
 |---|---|---|---|---|
-| 003 | [切换创建顺序](specs/003-sort/spec.md) | 设计草稿 · 未实现 | 前端排序与筛选组合 | [方案](specs/003-sort/plan.md) · [任务](specs/003-sort/tasks.md) · [验收](specs/003-sort/acceptance.md) |
+| 003 | [切换创建顺序](specs/003-sort/spec.md) | 本地验收通过 | 前端排序与筛选组合 | [方案](specs/003-sort/plan.md) · [任务](specs/003-sort/tasks.md) · [验收](specs/003-sort/acceptance.md) |
 | 002 | [按标题筛选](specs/002-search/spec.md) | 本地验收通过 | 前端筛选 | [方案](specs/002-search/plan.md) · [任务](specs/002-search/tasks.md) · [验收](specs/002-search/acceptance.md) |
 | 001 | [创建与查看任务](specs/001-create/spec.md) | 本地验收通过 | 表单、HTTP、SQLite | [方案](specs/001-create/plan.md) · [任务](specs/001-create/tasks.md) · [验收](specs/001-create/acceptance.md) |
 

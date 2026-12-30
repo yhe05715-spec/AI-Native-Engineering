@@ -1,57 +1,63 @@
 # AI-Native-Engineering
 
-**English** · [简体中文](Readme.md)
+**English** · [简体中文](Readme.md) · [Codex Skill](engineering-template/ai-native-engineering/) · [Case study](examples/TaskBoard/) · [MIT](LICENSE)
 
 **From Intent to Production, with AI.**
 
-Install one Codex Skill to turn a feature request into a small, verifiable delivery. AI-Native-Starter includes project guidelines, a four-document workflow, an API contract and one optional QA role. It only applies to projects you choose.
+AI-Native-Starter helps solo developers ship verifiable changes. One Codex session owns the UI and backend. A QA agent checks the change. Lead reviews the evidence and decides what is ready. Each iteration leaves four documents so a future session can resume the work.
 
-## Install once
+[![TaskBoard interaction and workflow](site/overview.en.png)](index.en.html)
 
-1. Use Python 3.9+ and Codex. Extract the standalone Skill ZIP into `$CODEX_HOME/skills/` (normally `~/.codex/skills/`). From this repository, copy only [ai-native-engineering](engineering-template/ai-native-engineering/), including hidden files. Review existing files before replacing them.
-2. Check that `~/.codex/skills/ai-native-engineering/SKILL.md` exists, adjusting for a custom CODEX_HOME. Restart Codex and type `$ai-native-engineering` to check discovery.
-3. Open a new folder, an empty folder or a folder containing only .git. Try this prompt.
+## Start with a real request
+
+**Install once.** Download the repository, open it in Codex and send the following prompt. Use Python 3.9 or later. No pip packages or running service are required.
 
 ```text
-$ai-native-engineering Start an English project here. Build a task list with HTML, Python and SQLite.
-Allow one QA agent to test blank titles and persistence after refresh. Have Lead review the results.
+Copy engineering-template/ai-native-engineering into my Codex skills directory
+($CODEX_HOME/skills, normally ~/.codex/skills). Include hidden files. Stop on conflicts.
 ```
 
-Prefer to inspect the starter first? Ask for initialization only, or run `python engineering-template/init.py ../MyPlatform --lang en` from this repository. Use `--lang zh` for Chinese. No additional packages are needed.
+If you have a standalone Skill ZIP, extract it into that directory instead. Check that the path ends in `skills/ai-native-engineering/SKILL.md`, then restart Codex.
 
-## What happens next?
+**Start a project.** Choose a new directory. Standard metadata such as README.md, LICENSE, .git and .gitignore is preserved. The installer refuses to take over an existing application.
 
-| Stage | Owner | Evidence |
+```text
+$ai-native-engineering Start an English project here with HTML, Python and SQLite.
+Build a task list. Reject blank titles and keep tasks after refresh.
+Delegate verification to one QA agent. Have Lead review the evidence.
+```
+
+**Continue in the same project.** Ask “Add a case-insensitive title filter and restore the full list when cleared.” A new capability gets a number. Small fixes can reuse an existing task. Verify only new or changed behavior.
+
+## Trace one decision
+
+Open [the local guide](index.en.html) with the site directory alongside it. Enter A, change the order, then clear the filter. The preview uses three in-memory items. The test observations come from a real local TaskBoard server.
+
+| Question | Iteration 003 | Answer |
 |---|---|---|
-| Plan | Lead in the current session | Acceptance criteria and technical choices |
-| Implement | Same session for both frontend and backend | UI, API and focused checks |
-| Verify | One QA agent when authorized and available | Reproduction steps, results and gaps |
-| Accept | Lead | Review of the diff and evidence, with a decision for each criterion |
+| What should happen? | [Spec](examples/TaskBoard/docs/specs/003-sort/spec.md) | AC-06 preserves order when clearing a filter. |
+| Why this design? | [Plan](examples/TaskBoard/docs/specs/003-sort/plan.md) | Sort a filtered copy without changing the API. |
+| Which tasks delivered it? | [Tasks](examples/TaskBoard/docs/specs/003-sort/tasks.md) | T01 adds the selector. T02 keeps both controls independent. |
+| What did QA observe? | [Acceptance](examples/TaskBoard/docs/specs/003-sort/acceptance.md) | A2/A1 → A1/A2 → A1/B/A2. Lead accepted this local behavior. |
 
-If delegation is unavailable Lead explicitly discloses self-testing. Model availability depends on Codex. By default roles inherit the available model. Optional `--models` requests gpt-6.3-astra for Lead and gpt-6-luna for QA. No other Skill is installed.
+The guide summarizes the Chinese case files in English. Run `python examples/TaskBoard/TaskBoardServer/server.py` and visit http://127.0.0.1:8765/?lang=en for the local application. Do not expose this unauthenticated demo to the public.
 
-## Continue an iteration
+## Optional manual checks
 
-Ask “Add a title filter” in the same project. Lead reads the ledger and creates a numbered folder for a new feature. Each iteration verifies only its new or modified behavior. Retests preserve earlier evidence.
+```sh
+# In the repo. Remove --dry-run to generate files.
+python engineering-template/init.py ../MyApp --lang en --dry-run
 
-```text
-docs/
-├── README.md                 Iteration ledger
-└── specs/
-    ├── _template.md
-    └── 001-create/
-        ├── spec.md           User outcomes and acceptance IDs
-        ├── plan.md           Design, API, risk and recovery
-        ├── tasks.md          Deliverables linked to criteria
-        └── acceptance.md     Observations and Lead decision
+# In the generated project. Use the actual iteration ID.
+python scripts/new_spec.py create "Create tasks"
+python scripts/check_spec.py 001
+python scripts/check_spec.py 001 --ready
 ```
 
-To create the next entry manually, run `python scripts/new_spec.py 002-search "Filter by title"` in the generated project.
+Fill the spec, plan, task table and acceptance rows before checking links. The readiness check inspects task status and the latest evidence fields. It cannot run tests or judge their truth. Preserve failed attempts and append retests.
 
-## Explore TaskBoard
+Lead handles both implementations. Only one QA agent can be delegated with permission. If unavailable, Lead discloses self-testing. Publishing needs separate authorization. Models are inherited by default. Use `--models` only if your account supports gpt-6.3-astra and gpt-6-luna. No automatic model upgrades.
 
-[English guide](index.en.html) · [English template](engineering-template/ai-native-engineering/assets/en/docs/specs/_template.md) · [Original Chinese case files](examples/TaskBoard/docs/README.md)
+[English template](engineering-template/ai-native-engineering/assets/en/docs/specs/_template.md) · [Release evidence](docs/specs/001-starter/acceptance.md)
 
-The first iteration creates and saves tasks. The second adds local filtering. The third proposes sorting and has no passing results yet. Run `python examples/TaskBoard/TaskBoardServer/server.py` from the repository and open http://127.0.0.1:8765 for the local Chinese demo. It has no authentication and is intended for local use only.
-
-[MIT License](LICENSE)
+Maintainers can run `python -m unittest discover -s tests` and refresh the offline reader with `python site/build_cases.py`.
