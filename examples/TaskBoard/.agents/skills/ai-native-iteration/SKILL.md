@@ -7,7 +7,7 @@ description: 在当前全栈项目实施功能、联调前后端、修复复杂�
 
 ## 持续迭代
 
-用户可见行为改变时先运行 python specs/change.py list，读 specs/README.md 和相关 current/<能力>.md。已有匹配草稿则接续，否则用 new <编号-短名> <能力> 创建。先写 change.md 和 next.md，保留旧编号，区分新增、修改、退役与必须回归的行为。跨轮需求仅加载相关历史。
+用户可见行为改变时先运行 python specs/change.py list，读 specs/README.md 和相关 current/<能力>.md。已有匹配草稿则接续，否则用 new <编号-短名> <能力> 创建。先读产品目标 product.md。默认写 change.md、next.md、design.md、tasks.md 和 acceptance.md，以稳定的 AC 和任务编号串联。小型变更按需加 --brief，仅写 change.md 和 next.md，保留旧编号，区分新增、修改、退役与必须回归的行为。跨轮需求仅加载相关历史。
 交付前执行新旧验收，记录命令、结果与风险。测试失败、未验证或必要审批未完成时保持草稿。全部满足才勾选并运行 accept <编号-短名>。基线冲突时按 README 重新合并验证。不得改写已关闭的变更。
 若旧项目只有 specs/feature.md，保留原件，先根据实际验证结果建立首份基线，未实现的需求保留为草稿。
 

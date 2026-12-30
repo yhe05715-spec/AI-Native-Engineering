@@ -72,19 +72,56 @@ AI-Native-Engineering/
 
 ## 持续迭代
 
-每个业务能力独立维护。先读现行规格，按需查历史。内部重构与修复已有行为可以直接补回归测试。
+先读[产品目标](examples/TaskBoard/specs/product.md)与[现行规格](examples/TaskBoard/specs/current/tasks.md)，再沿表格横向查看一轮完整交付。纵向比较 next.md，可以看到每次增加了哪些验收条件。
 
-| 阶段 | TaskBoard 发生了什么 | 留下的证据 |
-| --- | --- | --- |
-| 001 | 新建任务、拒绝空白标题、刷新和重启后保留 | [第一轮快照](examples/TaskBoard/specs/changes/001-create/next.md) |
-| 002 | 追加本地标题筛选，接口不变，保留 AC-01 至 AC-03 | [第二轮验收](examples/TaskBoard/specs/changes/002-search/change.md) |
-| 下一轮 | 从包含 AC-01 至 AC-04 的现行规格继续，未验收前不更新现行版本 | [当前有效规格](examples/TaskBoard/specs/current/tasks.md) |
+| 迭代 | 变更 | 完整规格 | 设计 | 任务 | 验收 |
+| --- | --- | --- | --- | --- | --- |
+| 001 新建 · 已验收 | [change.md](examples/TaskBoard/specs/changes/001-create/change.md) | [next.md](examples/TaskBoard/specs/changes/001-create/next.md) | [design.md](examples/TaskBoard/specs/changes/001-create/design.md) | [tasks.md](examples/TaskBoard/specs/changes/001-create/tasks.md) | [acceptance.md](examples/TaskBoard/specs/changes/001-create/acceptance.md) |
+| 002 筛选 · 已验收 | [change.md](examples/TaskBoard/specs/changes/002-search/change.md) | [next.md](examples/TaskBoard/specs/changes/002-search/next.md) | [design.md](examples/TaskBoard/specs/changes/002-search/design.md) | [tasks.md](examples/TaskBoard/specs/changes/002-search/tasks.md) | [acceptance.md](examples/TaskBoard/specs/changes/002-search/acceptance.md) |
+| 003 排序 · 草稿 | [change.md](examples/TaskBoard/specs/changes/003-sort/change.md) | [next.md](examples/TaskBoard/specs/changes/003-sort/next.md) | [design.md](examples/TaskBoard/specs/changes/003-sort/design.md) | [tasks.md](examples/TaskBoard/specs/changes/003-sort/tasks.md) | [acceptance.md](examples/TaskBoard/specs/changes/003-sort/acceptance.md) |
 
-在 TaskBoard 目录里对 Codex 说：
+例如在第二轮，AC-04 从“按标题查找”落到前端筛选设计、任务 T01 和三组输入验证。旧行为由 T02、T03 回归。第三轮的 AC-05、AC-06 尚未验收，因此当前仍只有四条有效条件。前两轮的设计、任务和验收明细根据已有实现与验收记录复盘整理。
 
-> $ai-native-iteration 为 tasks 增加按创建顺序排序。沿用现有筛选与空标题规则，先列出变更和必须保留的验收场景。
+```text
+specs/
+├── README.md                 # 迭代规则
+├── product.md                # 产品目标和边界
+├── change.py                 # 创建、列出、验收及取消
+├── current/
+│   └── tasks.md              # 生效中，仅 AC-01 至 AC-04
+└── changes/
+    ├── 001-create/           # 首版，已验收
+    │   ├── change.md         # 动机和交付结论
+    │   ├── next.md           # AC-01 至 AC-03
+    │   ├── design.md         # HTTP 与 SQLite 设计
+    │   ├── tasks.md          # 实施清单
+    │   ├── acceptance.md     # 验收操作与结果
+    │   ├── base              # 初始基线
+    │   └── accepted          # 已验收快照摘要
+    ├── 002-search/           # 增量，已验收
+    │   ├── change.md
+    │   ├── next.md           # 继承前三条，新增 AC-04
+    │   ├── design.md
+    │   ├── tasks.md
+    │   ├── acceptance.md     # 新增验证和存量回归
+    │   ├── base
+    │   └── accepted
+    └── 003-sort/             # 候选，未实现
+        ├── change.md
+        ├── next.md           # 提议新增 AC-05、AC-06
+        ├── design.md
+        ├── tasks.md
+        ├── acceptance.md     # 只有计划，没有通过记录
+        └── base
+```
 
-也可手动运行 python specs/change.py new 003-sort tasks。在新目录编辑 change.md 与 next.md，完成验证后记录证据并勾选验收项，再运行 python specs/change.py accept 003-sort。脚本只校验记录和基线，不执行测试。详见[变更指南](examples/TaskBoard/specs/README.md)。
+[迭代命令说明](examples/TaskBoard/specs/README.md) · [共享接口契约](examples/TaskBoard/contracts/openapi.yaml)
+
+在 TaskBoard 里运行 `python specs/change.py list`。第三轮已建好草稿，可直接让 Codex 接续：
+
+> $ai-native-iteration 继续 003-sort，按设计和任务清单实现排序，先回归 AC-01 至 AC-04，再验证 AC-05 和 AC-06。记录真实结果，通过后才更新现行规格。
+
+新项目运行 `python specs/change.py new 001-create tasks` 即可生成第一轮五份文档。小变更可加 `--brief` 只保留变更记录和候选规格。脚本检查文档与基线，实际测试由开发者、Agent 或 CI 执行。
 
 ## 完整案例
 
@@ -101,7 +138,7 @@ TaskBoard/
 ├── specs/
 │   ├── README.md、change.py                 迭代指南与命令
 │   ├── current/tasks.md                 ★  现行规格
-│   └── changes/                         ★  001-create、002-search
+│   └── changes/                         ★  001、002 已验收，003 草稿
 ├── contracts/openapi.yaml               ★  GET 与 POST /tasks
 ├── TaskBoardFrontend/
 │   ├── AGENTS.md                           前端规范

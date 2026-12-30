@@ -51,6 +51,20 @@ blockquote{margin:18px 0 0;border-left:3px solid var(--blue);background:#eef3ff;
 footer{border-top:1px solid var(--line);padding:26px 0}
 @media(max-width:850px){.hero,.split{grid-template-columns:1fr;gap:25px}.hero{padding:45px 0 30px}figure{width:min(100%,480px);margin:auto}.steps{grid-template-columns:1fr 1fr}header{height:auto;padding:16px 0;flex-wrap:wrap;gap:6px}h1{font-size:clamp(30px,7.5vw,52px)}nav{gap:20px}section:not(.hero){padding:34px 0}.brand{font-size:18px}pre{font-size:13px;padding:15px}.terminal{flex-wrap:wrap}code{font-size:14px}h2{font-size:26px}}
 @media(max-width:500px){.steps{grid-template-columns:1fr;gap:0}.actions a{padding:10px 14px}footer{font-size:12px}}
+
+#docs{display:grid;grid-template-columns:minmax(240px,32%) minmax(0,1fr);gap:18px;margin:24px 0}
+#docs aside{background:#edf2fc;padding:16px;border-radius:12px}
+#docs button{background:none;border:none;text-align:left;color:var(--ink);display:block;width:100%;font:14px/1.6 Consolas,monospace;padding:5px 10px}
+#docs button[aria-pressed=true]{background:var(--blue);color:white}
+#docs summary{font-size:15px}
+#docs details{padding:6px 0}
+#reader{border:1px solid var(--line);border-radius:12px;padding:22px;background:white;min-width:0}
+#reader p{margin:12px 0;max-width:none;color:var(--ink)}
+#reader a{color:var(--blue);text-decoration:underline}
+#reader table{font-size:14px;border-collapse:collapse;width:100%}
+#reader td,#reader th{padding:6px;border:1px solid var(--line);text-align:left}
+#reader h2{font-size:23px;line-height:1.4}
+@media(max-width:750px){#docs{grid-template-columns:1fr}#reader{padding:12px}}
 </style>
 <header id="top">
 <a class="brand" href="#top"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="#244cee" d="M0 9 16 0 32 9 16 18ZM0 17l5-3 11 6 11-6 5 3-16 9ZM0 25l5-3 11 6 11-6 5 3-16 9Z"/></svg>AI-Native-Engineering</a>
@@ -92,38 +106,41 @@ footer{border-top:1px solid var(--line);padding:26px 0}
 <article><b>04 / VERIFY</b><h3>联调与回归</h3><p>接入真实接口，验证空标题和刷新场景。把发现的缺陷补成回归用例。</p></article>
 </div>
 <p style="max-width:none">默认由一个 Agent 推进，先用本地脚本验证。跨端任务经授权后再并行。交付前按风险安排审查、发布与回滚，线上反馈进入下一轮验收条件。</p></section>
-<section id="structure"><small>02 / CASE STUDY</small><h2>TaskBoard · 从模板到应用</h2>
-<p style="max-width:none;margin-bottom:22px">目录中蓝色的文件展示业务实现。初始化时只生成规范、角色、规格样本和空接口契约。完整案例位于 examples/TaskBoard/。</p>
-<div class="split">
-<pre style="font-size:clamp(12px,1.1vw,15px)">TaskBoard/
-├── AGENTS.md
-├── .codex/
-│   ├── config.toml
-│   └── agents/
-├── .agents/skills/
-│   └── ai-native-iteration/SKILL.md
-├── specs/
-│   ├── change.py
-│   ├── current/<span>tasks.md</span>
-│   └── changes/
-│       ├── <span>001-create/</span>
-│       └── <span>002-search/</span>
-├── contracts/<span>openapi.yaml</span>
-├── TaskBoardFrontend/
-│   ├── AGENTS.md
-│   └── <span>index.html</span>
-└── TaskBoardServer/
-    ├── AGENTS.md
-    ├── <span>server.py</span>
-    └── <span>test_tasks.py</span></pre>
-<div>
-<details open><summary>谁来做？ · AGENTS.md 与 .codex</summary><p>主会话担任 Lead，统筹需求、集成和验收。前端、后端、QA、Ops 四个角色按需参与。默认单 Agent，获授权后最多并行两个子 Agent。</p></details>
-<details><summary>怎么做？ · 迭代 Skill</summary><p>小改动直接验证，常规需求先写验收条件，跨端开发先定契约。涉及资金或敏感权限时，增加隔离演练和独立审查。</p></details>
-<details><summary>在哪里开发？ · Frontend 与 Server</summary><p>前后端目录各有一份编码规范。首次开发时选定技术栈，再分别配置运行、测试和构建命令。</p></details>
-<details><summary>如何验收？ · specs 与 contracts</summary><p>按能力读取 current 下的现行规格。每轮在 changes 保留变更原因、完整提案和回归结果，通过验收后更新现行规格。接口变化同步更新 openapi.yaml。</p></details>
-</div></div></section>
-<h3>第二轮迭代如何保留第一轮的成果？</h3>
-<p style="max-width:none">001 实现新增与查看，留下 AC-01 至 AC-03。002 在原规格上追加 AC-04 标题筛选。再次验证空白标题、创建与刷新持久化后，才将四条条件一起写入 current/tasks.md。后续变更从这份现行规格继续。</p>
+<section id="structure"><small>02 / CASE STUDY</small><h2>TaskBoard · 三轮规格迭代</h2>
+<p style="max-width:none">展开任意一轮，选择文档直接阅读。前两轮依据实现与验收记录复盘，第三轮为待开发草稿。现行规格仍停留在第二轮。</p>
+<div id="docs"><aside><b>specs/</b><button data-doc="product.md">product.md</button><button data-doc="current/tasks.md">current/tasks.md</button><button data-doc="README.md">README.md</button><b>changes/</b><details ><summary>001 新建 · 已验收</summary><button data-doc="changes/001-create/change.md">├ change.md · 变更</button><button data-doc="changes/001-create/next.md">├ next.md · 完整规格</button><button data-doc="changes/001-create/design.md">├ design.md · 设计</button><button data-doc="changes/001-create/tasks.md">├ tasks.md · 任务</button><button data-doc="changes/001-create/acceptance.md">├ acceptance.md · 验收</button><small>└ base · accepted</small></details><details open><summary>002 筛选 · 已验收</summary><button data-doc="changes/002-search/change.md">├ change.md · 变更</button><button data-doc="changes/002-search/next.md">├ next.md · 完整规格</button><button data-doc="changes/002-search/design.md">├ design.md · 设计</button><button data-doc="changes/002-search/tasks.md">├ tasks.md · 任务</button><button data-doc="changes/002-search/acceptance.md">├ acceptance.md · 验收</button><small>└ base · accepted</small></details><details ><summary>003 排序 · 草稿</summary><button data-doc="changes/003-sort/change.md">├ change.md · 变更</button><button data-doc="changes/003-sort/next.md">├ next.md · 完整规格</button><button data-doc="changes/003-sort/design.md">├ design.md · 设计</button><button data-doc="changes/003-sort/tasks.md">├ tasks.md · 任务</button><button data-doc="changes/003-sort/acceptance.md">├ acceptance.md · 验收</button><small>└ base</small></details></aside>
+<div id="reader"><small id="path"></small><div id="body"></div><a id="src">查看原始文档 ↗</a></div></div>
+<details><summary>展开完整文档目录</summary><pre>specs/
+├── README.md                 # 迭代规则
+├── product.md                # 产品目标和边界
+├── change.py                 # 创建、列出、验收及取消
+├── current/
+│   └── tasks.md              # 生效中，仅 AC-01 至 AC-04
+└── changes/
+    ├── 001-create/           # 首版，已验收
+    │   ├── change.md         # 动机和交付结论
+    │   ├── next.md           # AC-01 至 AC-03
+    │   ├── design.md         # HTTP 与 SQLite 设计
+    │   ├── tasks.md          # 实施清单
+    │   ├── acceptance.md     # 验收操作与结果
+    │   ├── base              # 初始基线
+    │   └── accepted          # 已验收快照摘要
+    ├── 002-search/           # 增量，已验收
+    │   ├── change.md
+    │   ├── next.md           # 继承前三条，新增 AC-04
+    │   ├── design.md
+    │   ├── tasks.md
+    │   ├── acceptance.md     # 新增验证和存量回归
+    │   ├── base
+    │   └── accepted
+    └── 003-sort/             # 候选，未实现
+        ├── change.md
+        ├── next.md           # 提议新增 AC-05、AC-06
+        ├── design.md
+        ├── tasks.md
+        ├── acceptance.md     # 只有计划，没有通过记录
+        └── base</pre></details>
+</section>
 <h3>运行完整案例</h3>
 <p style="max-width:none">从仓库根目录先运行测试，再启动本地演示。访问 http://127.0.0.1:8765，添加任务后刷新，确认列表仍在。</p>
 <pre style="margin:16px 0 40px;white-space:pre-wrap;overflow-wrap:anywhere">python examples/TaskBoard/TaskBoardServer/test_tasks.py
@@ -139,7 +156,299 @@ python examples/TaskBoard/TaskBoardServer/server.py</pre>
 </section>
 </main>
 <footer><span>AI-Native-Engineering　·　MIT License</span><a href="#top">回到顶部 ↑</a></footer>
+<template id="page-product.md"><h2>TaskBoard · 产品目标与边界</h2>
+<p>个人用户需要把临时想法记下来，在重启后找回任务，并在列表变长后快速定位条目。</p>
+<h3>用户路径</h3>
+<ol>
+<li>录入。只输入标题即可保存，空白内容不应产生记录。</li>
+<li>找回。刷新或重启后仍可读取，默认最新记录在前。</li>
+<li>定位。输入标题片段缩小范围，清空后恢复列表。</li>
+<li>下一步。考虑先处理最早记录的任务，排序切换仍处于提议阶段。</li>
+</ol>
+<h3>约束</h3>
+<p>本地单用户演示。所有记录保存在本机，浏览器载入全部任务。多人权限、分页、跨端同步及生产部署不在样例范围。列表规模增长到不能一次载入时，应先修订接口契约，再调整筛选和排序策略。</p>
+<p><a href="examples/TaskBoard/specs/current/tasks.md">有效行为</a> · <a href="examples/TaskBoard/contracts/openapi.yaml">接口契约</a> · <a href="examples/TaskBoard/README.md">迭代导航</a></p></template>
+<template id="page-current/tasks.md"><h2>TaskBoard 任务</h2>
+<ul>
+<li>AC-01 提交非空标题时去除两端空白，任务保存后可见。接口测试及浏览器新增验证。</li>
+<li>AC-02 纯空格不能创建任务。页面提示标题不能为空，接口返回 400。接口与浏览器分别验证。</li>
+<li>AC-03 刷新页面或重启服务后仍能读取已保存任务。浏览器刷新与 test_create_and_reload 验证。</li>
+<li>AC-04 本地筛选标题，忽略大小写和首尾空格。输入无匹配词时显示“没有匹配任务”，清空后恢复全部。浏览器使用 Demo 与 Report 验证。</li>
+</ul></template>
+<template id="page-README.md"><h2>可持续迭代的规格</h2>
+<p>先填写 <a href="examples/TaskBoard/specs/product.md">产品目标</a>。每个业务能力一份现行规格，每一轮变更一个目录。只读取相关能力与当前变更，追溯原因时再读历史。</p>
+<p>从项目根目录执行以下命令，Python 3.9+。编号使用项目内唯一的递增数字。</p>
+<pre><code class="language-sh">python specs/change.py new 001-create tasks
+python specs/change.py list
+python specs/change.py accept 001-create
+</code></pre>
+<p>默认每轮生成五份文档。简单行为变更用 new 001-create tasks --brief 只写 change.md 和 next.md，仍需说明验证结果。旧版两文件草稿保持兼容。</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>本轮需要回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>change.md</td>
+<td>为什么改？有哪些新增、修改、退役行为？验收结论是什么？</td>
+</tr>
+<tr>
+<td>next.md</td>
+<td>改完后完整的行为是什么？每项条件有稳定的 AC 编号吗？</td>
+</tr>
+<tr>
+<td>design.md</td>
+<td>怎么实现？接口、数据、兼容和回滚有哪些影响？</td>
+</tr>
+<tr>
+<td>tasks.md</td>
+<td>哪个任务实现哪个 AC？用 T 编号关联执行结果。</td>
+</tr>
+<tr>
+<td>acceptance.md</td>
+<td>哪些是新验收和旧回归？写出操作、预期、实际和未验证项。</td>
+</tr>
+</tbody>
+</table>
+<p>base 和 accepted 由工具维护。前者记录能力与基线摘要，后者记录通过时的快照摘要。首次通过才生成 current/ 下的规格。</p>
+<ol>
+<li>新建时填 changes/001-create/change.md 的目标和增删改范围。next.md 是 current/tasks.md 的副本，首次则为样本。保留有效条款和稳定的验收编号，记录删除原因，不复用已退役的编号。</li>
+<li>修改 next.md 表达变更后的完整行为，按需更新契约、代码和测试。每个验收编号关联实际测试或检查方法。恢复任务时先读 list、change.md 和 next.md。</li>
+<li>运行新增和存量回归，记录真实命令、结果、未验证项。检查失败时保留草稿。完整模式需移除文档占位内容，完成任务勾选，并用实际结果替换“未执行”。通过后勾选 change.md 中的验收项，执行 accept，核对差异，将规格、契约、实现、测试一起提交。验收只表示本轮约定已核验，不等于生产发布。脚本检查记录完整性，不代替实际测试。</li>
+<li>下一轮执行 new 002-search tasks。已验收的目录作为历史快照保留。若基线过期，先比较现行版本，再用新编号建变更并合并仍适用的内容。放弃的草稿用 cancel 加原因关闭。回滚通过新变更恢复历史行为并重新验证。</li>
+</ol>
+<p>仅改内部实现、修复偏离现行规格的缺陷时可直接补回归测试。跨能力变更按能力拆分，在 change.md 关联依赖。验收操作串行执行。</p></template>
+<template id="page-changes/001-create/change.md"><h2>001-create</h2>
+<p>首版支持新增与查看，AC-01 至 AC-03。暂不提供检索。</p>
+<p>python TaskBoardServer/test_tasks.py 通过。浏览器已验证纯空格提示、添加 Demo 后刷新仍可见。仅供本地演示。</p>
+<ul>
+<li>[x] 新增验收与存量回归均已通过</li>
+</ul></template>
+<template id="page-changes/001-create/next.md"><h2>TaskBoard 任务</h2>
+<ul>
+<li>AC-01 提交非空标题时去除两端空白，任务保存后可见。接口测试及浏览器新增验证。</li>
+<li>AC-02 纯空格不能创建任务。页面提示标题不能为空，接口返回 400。接口与浏览器分别验证。</li>
+<li>AC-03 刷新页面或重启服务后仍能读取已保存任务。浏览器刷新与 test_create_and_reload 验证。</li>
+</ul></template>
+<template id="page-changes/001-create/design.md"><h2>001-create · 新增与持久化设计</h2>
+<p>根据已交付实现与原验收记录复盘整理。</p>
+<p>基线为无 · 首次建立。首版没有既有任务记录。输入标题后，应能在刷新和服务重启后看到它。</p>
+<h3>实现方案</h3>
+<p>浏览器提交 JSON 到 POST /tasks，服务端校验并去除空白后写入 SQLite。写入成功返回 201，前端再 GET /tasks。拒绝无效输入时返回 400，不写入数据库。</p>
+<h3>接口与数据</h3>
+<p>表 tasks 使用整数 id 作为主键，title 保存去空白后的标题。GET 按 id 降序返回。前端使用 textContent 展示标题。 <a href="examples/TaskBoard/contracts/openapi.yaml">查看契约</a></p>
+<h3>风险与回退</h3>
+<p>若写入结果不确定，提示刷新核对，避免自动重试造成重复。回退时停用新增入口并保留数据库。</p>
+<p><a href="examples/TaskBoard/specs/changes/001-create/next.md">本轮规格</a> · <a href="examples/TaskBoard/specs/changes/001-create/tasks.md">实施任务</a> · <a href="examples/TaskBoard/specs/changes/001-create/acceptance.md">验收</a></p></template>
+<template id="page-changes/001-create/tasks.md"><h2>001-create · 实施任务</h2>
+<p>根据已交付实现与原验收记录复盘整理。</p>
+<p>范围覆盖前端、后端、接口契约和接口测试。先读<a href="examples/TaskBoard/specs/changes/001-create/design.md">本轮设计</a>和<a href="examples/TaskBoard/specs/changes/001-create/next.md">验收条件</a>。</p>
+<ul>
+<li>[x] T01 · AC-01 · 定义新增接口与列表响应，实现表单、写入与列表刷新</li>
+<li>[x] T02 · AC-02 · 前后端都拒绝空白标题</li>
+<li>[x] T03 · AC-03 · 持久化到 SQLite，并补充重启测试</li>
+</ul>
+<p><a href="examples/TaskBoard/TaskBoardFrontend/index.html">前端代码</a> · <a href="examples/TaskBoard/TaskBoardServer/server.py">后端代码</a> · <a href="examples/TaskBoard/TaskBoardServer/test_tasks.py">接口回归</a> · <a href="examples/TaskBoard/specs/changes/001-create/acceptance.md">验收明细</a></p></template>
+<template id="page-changes/001-create/acceptance.md"><h2>001-create · 验收与回归</h2>
+<p>根据已交付实现与原验收记录复盘整理。 已通过本地验收，未验证生产环境。</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>编号</th>
+<th>操作</th>
+<th>预期</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>AC-01</td>
+<td>输入带空格的 Demo，提交后查看列表</td>
+<td>列表显示 Demo，去除首尾空格</td>
+<td>浏览器通过</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>AC-02</td>
+<td>在表单和接口分别提交纯空格</td>
+<td>页面提示标题不能为空，接口返回 400，列表无新增</td>
+<td>浏览器与接口通过</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>AC-03</td>
+<td>刷新页面，再使用同一数据库重启服务</td>
+<td>先前记录仍在</td>
+<td>浏览器刷新与接口重启测试通过</td>
+</tr>
+</tbody>
+</table>
+<p>从 TaskBoard 根目录运行 <code>python TaskBoardServer/test_tasks.py</code> 验证后端。另运行 <code>python TaskBoardServer/server.py</code>，访问 http://127.0.0.1:8765 验证页面。用独立的空数据目录或样例副本，按上表准备数据。接口测试不覆盖浏览器交互。</p>
+<p><a href="examples/TaskBoard/specs/changes/001-create/change.md">变更记录</a> · <a href="examples/TaskBoard/specs/changes/001-create/next.md">本轮完整规格</a> · <a href="examples/TaskBoard/specs/current/tasks.md">现行规格</a></p></template>
+<template id="page-changes/002-search/change.md"><h2>002-search</h2>
+<p>保留 AC-01 至 AC-03，增加 AC-04 标题筛选。仅过滤当前列表，不改接口、数据库及已存任务。</p>
+<p>python TaskBoardServer/test_tasks.py 回归通过。浏览器新增 Demo 与 Report，刷新两项仍在。输入带空格的 dEMo 只显示 Demo，输入 zzz 显示无匹配，清空恢复两项。空白标题仍被拒绝。仅验证本地场景。</p>
+<ul>
+<li>[x] 新增验收与存量回归均已通过</li>
+</ul></template>
+<template id="page-changes/002-search/next.md"><h2>TaskBoard 任务</h2>
+<ul>
+<li>AC-01 提交非空标题时去除两端空白，任务保存后可见。接口测试及浏览器新增验证。</li>
+<li>AC-02 纯空格不能创建任务。页面提示标题不能为空，接口返回 400。接口与浏览器分别验证。</li>
+<li>AC-03 刷新页面或重启服务后仍能读取已保存任务。浏览器刷新与 test_create_and_reload 验证。</li>
+<li>AC-04 本地筛选标题，忽略大小写和首尾空格。输入无匹配词时显示“没有匹配任务”，清空后恢复全部。浏览器使用 Demo 与 Report 验证。</li>
+</ul></template>
+<template id="page-changes/002-search/design.md"><h2>002-search · 标题筛选设计</h2>
+<p>根据已交付实现与原验收记录复盘整理。</p>
+<p>基线为<a href="examples/TaskBoard/specs/changes/001-create/next.md">上一轮完整规格</a>。列表变长后用户需要快速定位任务。新增 AC-04，保留 AC-01 至 AC-03。</p>
+<h3>实现方案</h3>
+<p>复用 GET /tasks 返回的完整列表。浏览器保留原数组，每次输入仅计算可见子集。比较前去除查询词两端空白并忽略大小写。</p>
+<h3>接口与数据</h3>
+<p>不改 OpenAPI 与数据库。清空筛选后恢复全部，保留服务端顺序。成功创建时清空筛选以显示新记录。 <a href="examples/TaskBoard/contracts/openapi.yaml">查看契约</a></p>
+<h3>风险与回退</h3>
+<p>本地筛选只覆盖已加载数据。若引入分页，需重新设计。回退时移除输入框并直接渲染原数组。</p>
+<p><a href="examples/TaskBoard/specs/changes/002-search/next.md">本轮规格</a> · <a href="examples/TaskBoard/specs/changes/002-search/tasks.md">实施任务</a> · <a href="examples/TaskBoard/specs/changes/002-search/acceptance.md">验收</a></p></template>
+<template id="page-changes/002-search/tasks.md"><h2>002-search · 实施任务</h2>
+<p>根据已交付实现与原验收记录复盘整理。</p>
+<p>范围覆盖前端页面与浏览器验证。后端仅做回归。先读<a href="examples/TaskBoard/specs/changes/002-search/design.md">本轮设计</a>和<a href="examples/TaskBoard/specs/changes/002-search/next.md">验收条件</a>。</p>
+<ul>
+<li>[x] T01 · AC-04 · 增加筛选框、无匹配提示和清空恢复</li>
+<li>[x] T02 · AC-01、AC-02 · 回归新增、标题清理与空白拦截</li>
+<li>[x] T03 · AC-03 · 回归刷新与重启持久化</li>
+</ul>
+<p><a href="examples/TaskBoard/TaskBoardFrontend/index.html">前端代码</a> · <a href="examples/TaskBoard/TaskBoardServer/server.py">后端代码</a> · <a href="examples/TaskBoard/TaskBoardServer/test_tasks.py">接口回归</a> · <a href="examples/TaskBoard/specs/changes/002-search/acceptance.md">验收明细</a></p></template>
+<template id="page-changes/002-search/acceptance.md"><h2>002-search · 验收与回归</h2>
+<p>根据已交付实现与原验收记录复盘整理。 已通过本地验收，未验证生产环境。</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>编号</th>
+<th>操作</th>
+<th>预期</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>AC-04</td>
+<td>新建 Demo 与 Report，依次输入带空格的 dEMo、zzz、空字符串</td>
+<td>依次显示 Demo、没有匹配任务、Report 和 Demo</td>
+<td>浏览器通过</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>AC-01、AC-02</td>
+<td>提交纯空格，再提交带空格的 Demo</td>
+<td>无效请求被拒绝，有效标题清理后可见</td>
+<td>浏览器与接口通过</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>AC-03</td>
+<td>刷新列表，运行服务重启测试</td>
+<td>两项刷新后可见，重启测试保留已写入条目</td>
+<td>浏览器与接口通过</td>
+</tr>
+</tbody>
+</table>
+<p>从 TaskBoard 根目录运行 <code>python TaskBoardServer/test_tasks.py</code> 验证后端。另运行 <code>python TaskBoardServer/server.py</code>，访问 http://127.0.0.1:8765 验证页面。用独立的空数据目录或样例副本，按上表准备数据。接口测试不覆盖浏览器交互。</p>
+<p><a href="examples/TaskBoard/specs/changes/002-search/change.md">变更记录</a> · <a href="examples/TaskBoard/specs/changes/002-search/next.md">本轮完整规格</a> · <a href="examples/TaskBoard/specs/current/tasks.md">现行规格</a></p></template>
+<template id="page-changes/003-sort/change.md"><h2>003-sort · 草稿</h2>
+<p>目标与增删改范围：追加 AC-05 和 AC-06，允许切换创建顺序并与现有筛选组合。保留 AC-01 至 AC-04。只改前端，不新增 API。</p>
+<p>验证命令、结果与风险：待填写。按<a href="examples/TaskBoard/specs/changes/003-sort/acceptance.md">验收计划</a>逐项验证，尤其检查清空输入后是否丢失排序状态。</p>
+<ul>
+<li>[ ] 新增验收与存量回归均已通过</li>
+</ul></template>
+<template id="page-changes/003-sort/next.md"><h2>TaskBoard 任务</h2>
+<ul>
+<li>AC-01 提交非空标题时去除两端空白，任务保存后可见。接口测试及浏览器新增验证。</li>
+<li>AC-02 纯空格不能创建任务。页面提示标题不能为空，接口返回 400。接口与浏览器分别验证。</li>
+<li>AC-03 刷新页面或重启服务后仍能读取已保存任务。浏览器刷新与 test_create_and_reload 验证。</li>
+<li>AC-04 本地筛选标题，忽略大小写和首尾空格。输入无匹配词时显示“没有匹配任务”，清空后恢复全部。浏览器使用 Demo 与 Report 验证。</li>
+<li>AC-05 默认最新优先，可切换最早优先。刷新恢复默认。按递增 id 判断创建顺序。</li>
+<li>AC-06 切换顺序时保留筛选词，清空筛选后按当前方向展示所有任务。</li>
+</ul></template>
+<template id="page-changes/003-sort/design.md"><h2>003-sort · 切换创建顺序设计</h2>
+<p>设计草稿，尚未实现或验收。</p>
+<p>基线为<a href="examples/TaskBoard/specs/changes/002-search/next.md">上一轮完整规格</a>。用户想从最早创建的任务开始处理。只调整查看顺序，不改变存储或默认行为。</p>
+<h3>实现方案</h3>
+<p>拟在前端增加“最新优先”和“最早优先”选择器。先按标题筛选，再按所选方向对结果副本以 id 排序。不能改变原数组。</p>
+<h3>接口与数据</h3>
+<p>沿用完整列表和递增 id，无接口或表结构变化。选择只在本次页面内有效。若支持导入历史记录，需评估改用 created_at。 <a href="examples/TaskBoard/contracts/openapi.yaml">查看契约</a></p>
+<h3>风险与回退</h3>
+<p>筛选与排序可能相互重置。用组合场景检查，回退时移除选择器并恢复原始展示顺序。</p>
+<p><a href="examples/TaskBoard/specs/changes/003-sort/next.md">本轮规格</a> · <a href="examples/TaskBoard/specs/changes/003-sort/tasks.md">实施任务</a> · <a href="examples/TaskBoard/specs/changes/003-sort/acceptance.md">验收</a></p></template>
+<template id="page-changes/003-sort/tasks.md"><h2>003-sort · 实施任务</h2>
+<p>设计草稿，尚未实现或验收。</p>
+<p>范围覆盖前端页面与浏览器验证。后端仅做回归。先读<a href="examples/TaskBoard/specs/changes/003-sort/design.md">本轮设计</a>和<a href="examples/TaskBoard/specs/changes/003-sort/next.md">验收条件</a>。</p>
+<ul>
+<li>[ ] T01 · AC-05 · 实现顺序选择器，默认最新在前</li>
+<li>[ ] T02 · AC-06 · 保持筛选词和排序方向独立</li>
+<li>[ ] T03 · AC-01 至 AC-04 · 回归已有规格，确认原有 API 行为不变</li>
+</ul>
+<p><a href="examples/TaskBoard/TaskBoardFrontend/index.html">前端代码</a> · <a href="examples/TaskBoard/TaskBoardServer/server.py">后端代码</a> · <a href="examples/TaskBoard/TaskBoardServer/test_tasks.py">接口回归</a> · <a href="examples/TaskBoard/specs/changes/003-sort/acceptance.md">验收明细</a></p></template>
+<template id="page-changes/003-sort/acceptance.md"><h2>003-sort · 验收与回归</h2>
+<p>设计草稿，尚未实现或验收。 尚未验收。不得更新现行规格或勾选通过。</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>编号</th>
+<th>操作</th>
+<th>预期</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>AC-05</td>
+<td>依次创建 A1、B、A2，切换最早优先后刷新</td>
+<td>初始 A2、B、A1，切换后 A1、B、A2，刷新恢复默认</td>
+<td>未执行</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>AC-06</td>
+<td>筛选 A，切换最早优先，再清空筛选</td>
+<td>先是 A2、A1，再是 A1、A2，清空后 A1、B、A2</td>
+<td>未执行</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>AC-01 至 AC-04</td>
+<td>复跑前两轮全部验收和接口测试</td>
+<td>新增、空白拦截、持久化和筛选全部通过</td>
+<td>未执行</td>
+</tr>
+</tbody>
+</table>
+<p>从 TaskBoard 根目录运行 <code>python TaskBoardServer/test_tasks.py</code> 验证后端。另运行 <code>python TaskBoardServer/server.py</code>，访问 http://127.0.0.1:8765 验证页面。用独立的空数据目录或样例副本，按上表准备数据。接口测试不覆盖浏览器交互。</p>
+<p><a href="examples/TaskBoard/specs/changes/003-sort/change.md">变更记录</a> · <a href="examples/TaskBoard/specs/changes/003-sort/next.md">本轮完整规格</a> · <a href="examples/TaskBoard/specs/current/tasks.md">现行规格</a></p></template>
 <script>
+const entries=[...document.querySelectorAll('[data-doc]')];
+function showDoc(entry,focus){
+ const path=entry.dataset.doc;
+ entries.forEach(item=>item.setAttribute('aria-pressed',String(entry===item)));
+ if(entry.parentElement.tagName==='DETAILS')entry.parentElement.open=true;
+ document.querySelector('#path').textContent='specs/'+path;
+ document.querySelector('#body').replaceChildren(document.getElementById('page-'+path).content.cloneNode(true));
+ document.querySelector('#src').href='examples/TaskBoard/specs/'+path;
+ if(focus && innerWidth<=750)document.querySelector('#reader').scrollIntoView();
+}
+entries.forEach(item=>item.onclick=()=>showDoc(item,true));
+document.querySelector('#body').onclick=e=>{
+ const item=entries.find(i=>e.target.getAttribute('href')==='examples/TaskBoard/specs/'+i.dataset.doc);
+ if(item){e.preventDefault();showDoc(item,true)}
+}
+showDoc(entries.find(item=>item.dataset.doc==='changes/002-search/acceptance.md'),false);
 const btn=document.querySelector('#copy'), cmd=document.querySelector('#cmd');
 btn.onclick=async()=>{
  try{await navigator.clipboard.writeText(cmd.textContent);btn.textContent='已复制'}

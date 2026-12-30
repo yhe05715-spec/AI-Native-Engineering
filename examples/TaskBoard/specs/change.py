@@ -4,6 +4,15 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
+DOCUMENTS = {
+    "design.md": "## 方案与替代选择\n待填写\n\n## 接口、数据影响与回退\n待填写",
+    "tasks.md": "## 实施任务与验收编号\n- [ ] T01 · AC-01 · 待填写",
+    "acceptance.md": ("## 新增与回归验证\n\n"
+                      "| 任务 | 编号 | 操作 | 预期 | 实际结果 |\n"
+                      "| --- | --- | --- | --- | --- |\n"
+                      "| T01 | AC-01 | 待填写 | 待填写 | 未执行 |"),
+}
+
 ROOT = Path(__file__).resolve().parent
 HISTORY = ROOT / "changes"
 CURRENT = ROOT / "current"
@@ -34,6 +43,7 @@ def main():
         command.add_argument("id")
         if op == "new":
             command.add_argument("capability")
+            command.add_argument("--brief", action="store_true", help="简单变更仅生成变更记录和规格")
         if op == "cancel":
             command.add_argument("reason")
     args = parser.parse_args()
@@ -53,7 +63,10 @@ def main():
             parser.error("编号已存在，请使用新编号")
         current = CURRENT / (name + ".md")
         folder.mkdir(parents=True)
-        (folder / "base").write_text(name + " " + revision(current), encoding="utf-8")
+        if not args.brief:
+            for filename, body in DOCUMENTS.items():
+                (folder / filename).write_text(f"# {args.id} · {name}\n\n{body}\n", encoding="utf-8")
+        (folder / "base").write_text(name + " " + revision(current) + (" brief" if args.brief else " full"), encoding="utf-8")
         (folder / "next.md").write_text(read(current) if current.exists() else
             f"# {name}\n\n- AC-01 待填写可验证行为与测试方法\n", encoding="utf-8")
         (folder / "change.md").write_text(
@@ -67,7 +80,15 @@ def main():
                 parser.error("请说明取消原因")
             (folder / "cancelled").write_text(args.reason, encoding="utf-8")
         else:
-            name, base = read(folder / "base").split()
+            name, base, *mode = read(folder / "base").split()
+            if mode == ["full"]:
+                for filename in DOCUMENTS:
+                    path = folder / filename
+                    if not path.is_file():
+                        parser.error(f"缺少 {filename}")
+                    content = read(path)
+                    if not content.strip() or any(flag in content for flag in ("待填写", "- [ ]", "未执行")):
+                        parser.error(f"请先完成 {filename}")
             if not re.fullmatch("[a-z][a-z0-9-]*", name):
                 parser.error("无效的能力名")
             current = CURRENT / (name + ".md")
