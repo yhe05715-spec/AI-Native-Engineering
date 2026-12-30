@@ -1,6 +1,6 @@
 # AI-Native-Engineering · AI 原生软件工程
 
-**简体中文** · [English](README.en.md) · [Skill 源码](engineering-template/ai-native-engineering/SKILL.md) · [真实案例](examples/TaskBoard/) · [MIT](LICENSE)
+**简体中文** · [English](README.en.md) · [在线体验](https://yhe05715-spec.github.io/AI-Native-Engineering/) · [Skill 源码](engineering-template/ai-native-engineering/SKILL.md) · [真实案例](examples/TaskBoard/) · [MIT](LICENSE)
 
 **From Intent to Production, with AI.** 从业务意图到生产交付，让 AI 参与软件工程的完整生命周期。
 
@@ -33,7 +33,7 @@ $ai-native-engineering 我想做一个团队共用的任务清单。先跟我讨
 
 下一轮直接说“增加按标题筛选”。已有需求接续原编号，新功能才新建四份文档。只有主动选择的项目采用这个工作方式。
 
-[![体验 TaskBoard 的排序和筛选](site/overview.zh.png)](index.html)
+[![体验 TaskBoard 的排序和筛选](site/overview.zh.png)](https://yhe05715-spec.github.io/AI-Native-Engineering/)
 
 ## 谁负责什么
 

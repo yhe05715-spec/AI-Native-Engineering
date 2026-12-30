@@ -1,6 +1,6 @@
 # AI-Native-Engineering
 
-**English** · [简体中文](Readme.md) · [Skill source](engineering-template/ai-native-engineering/SKILL.md) · [TaskBoard](examples/TaskBoard/) · [MIT](LICENSE)
+**English** · [简体中文](Readme.md) · [Live demo](https://yhe05715-spec.github.io/AI-Native-Engineering/index.en.html) · [Skill source](engineering-template/ai-native-engineering/SKILL.md) · [TaskBoard](examples/TaskBoard/) · [MIT](LICENSE)
 
 **From Intent to Production, with AI.**
 
@@ -31,7 +31,7 @@ Approved. Have DeveloperAgent build the agreed feature and QaAgent automate veri
 Try the result yourself and give me a working local preview link.
 ```
 
-[![Interactive task list and workflow](site/overview.en.png)](index.en.html)
+[![Interactive task list and workflow](site/overview.en.png)](https://yhe05715-spec.github.io/AI-Native-Engineering/index.en.html)
 
 | Role | Project default | Reasoning | Responsibility |
 |---|---|---|---|
