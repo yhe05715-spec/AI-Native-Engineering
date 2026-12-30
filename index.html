@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Native-Engineering · 全栈研发模板</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#244cee;--ink:#14203a;--muted:#506078;--line:#d9e0ec}
+body{margin:0;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fafbfd}
+main,header,footer{width:min(1140px,90%);margin:auto}
+header,nav,.brand,footer,.actions,.terminal,.row{display:flex;align-items:center;gap:24px}
+header,footer,.terminal,.row{justify-content:space-between}
+header{height:83px;border-bottom:1px solid var(--line)}
+.brand{font-size:20px;font-weight:750;gap:11px;letter-spacing:-.6px}
+a{color:inherit;text-decoration:none}
+nav,footer{font-size:14px;color:var(--muted)}
+nav a:hover,footer a:hover{color:var(--blue);text-decoration:underline}
+.hero,.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%}
+.hero{padding:64px 0 74px}
+small,code,.label{font:600 13px/1.65 Consolas,monospace}
+small,.label{color:var(--blue);letter-spacing:1.4px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,4.32vw,65px);line-height:1.22;letter-spacing:-.045em;margin:22px 0}
+h1 span{color:var(--blue)}
+p{color:var(--muted);max-width:32em}
+.hero p{font-size:17px;max-width:27em}
+.actions{margin-top:32px;gap:14px}
+.actions a,button{padding:11px 20px;border-radius:7px;font-weight:600;font-size:15px;border:1px solid #cad3e5;background:white;cursor:pointer}
+.actions a:first-child,button{background:var(--blue);color:white;border-color:var(--blue)}
+.actions a:hover,button:hover{box-shadow:0 3px 10px #192ead33;transform:translateY(-1px)}
+figure{margin:0;background:radial-gradient(#c6d1ec 1px,transparent 1px) center/16px 16px;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 96%,transparent)}
+figure svg{display:block;width:100%}
+section:not(.hero){padding:54px 0 62px;border-top:1px solid var(--line)}
+h2{font-size:32px;letter-spacing:-1px;margin:6px 0 24px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+article{border-top:2px solid #b6c8ff;padding:16px 0}
+article b{color:var(--blue);font:600 15px Consolas,monospace}
+h3{font-size:20px;margin:6px 0}
+article p,details p{font-size:15px}
+pre,.terminal{background:#111e39;color:#eaf0ff;border-radius:12px;padding:25px;overflow:auto;font:15px/2 Consolas,monospace;margin:0}
+pre span{color:#9cbbff}
+.split>*{min-width:0}
+details{border-bottom:1px solid var(--line);padding:13px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0}
+.terminal{margin:20px 0 14px;gap:12px;padding:16px 20px}
+code{font-size:16px;overflow-wrap:anywhere}
+button{flex-shrink:0}
+#start p{max-width:55em}
+blockquote{margin:18px 0 0;border-left:3px solid var(--blue);background:#eef3ff;padding:17px 22px}
+footer{border-top:1px solid var(--line);padding:26px 0}
+@media(max-width:850px){.hero,.split{grid-template-columns:1fr;gap:25px}.hero{padding:45px 0 30px}figure{width:min(100%,480px);margin:auto}.steps{grid-template-columns:1fr 1fr}header{height:auto;padding:16px 0;flex-wrap:wrap;gap:6px}h1{font-size:clamp(30px,7.5vw,52px)}nav{gap:20px}section:not(.hero){padding:34px 0}.brand{font-size:18px}pre{font-size:13px;padding:15px}.terminal{flex-wrap:wrap}code{font-size:14px}h2{font-size:26px}}
+@media(max-width:500px){.steps{grid-template-columns:1fr;gap:0}.actions a{padding:10px 14px}footer{font-size:12px}}
+</style>
+<header id="top">
+<a class="brand" href="#top"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="#244cee" d="M0 9 16 0 32 9 16 18ZM0 17l5-3 11 6 11-6 5 3-16 9ZM0 25l5-3 11 6 11-6 5 3-16 9Z"/></svg>AI-Native-Engineering</a>
+<nav><a href="#method">研发流程</a><a href="#structure">模板结构</a><a href="#start">快速开始 ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div><small>AI-NATIVE STARTER &nbsp; / &nbsp; CODEX</small>
+<h1>从需求到交付，<br><span>让 AI 按规范开发。</span></h1>
+<p>为全栈项目生成一套 Codex 研发模板。用验收条件明确目标，用接口契约协调前后端，用测试验证结果。</p>
+<div class="actions"><a href="#start">生成项目模板　→</a><a href="#structure">查看结构</a></div></div>
+<figure>
+<svg viewBox="0 0 540 430" role="img" aria-label="三层研发结构图，从上到下为需求规格、接口契约和交付验证">
+<defs>
+<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#608aff"/><stop offset="1" stop-color="#153fe4"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#9cb5fa"/></pattern>
+<g id="plate" stroke="#315be7" stroke-width="1.5" stroke-linejoin="round"><path d="M-162 0V13L0 94 162 13V0" fill="#c0d2ff"/><path d="M0 81V94L162 13V0Z" fill="#91aeff"/><path d="M-162 0 0-81 162 0 0 81Z" fill="#edf3ff"/></g>
+</defs>
+<g transform="translate(211 0)">
+<path d="M-162 99V319M162 99V319M0 180V400" stroke="#4469f1" stroke-dasharray="4 5"/>
+<use href="#plate" y="319"/>
+<g transform="matrix(1 .5 -1 .5 0 319)"><rect x="-80" y="-80" width="160" height="160" fill="url(#grid)"/><circle r="43" fill="#fff" stroke="#244cee" stroke-width="3"/><path d="M-20 19 3 25 19-24" stroke="#244cee" stroke-width="8" fill="none"/></g>
+<g transform="translate(0 209)" stroke="#173dd6" stroke-linejoin="round"><path d="M-162 0V14L0 95 162 14V0" fill="#1835c0"/><path d="M-162 0 0-81 162 0 0 81Z" fill="url(#blue)"/>
+<g transform="matrix(1 .5 -1 .5 0 0)" fill="none" stroke="#fff" stroke-width="4"><rect x="-57" y="-20" width="40" height="40" rx="7"/><rect x="17" y="-20" width="40" height="40" rx="7"/><path d="M-17 0H17M-37-20V-50H37V-20M-37 20V50H37V20"/></g></g>
+<use href="#plate" y="99"/>
+<g transform="matrix(1 .5 -1 .5 0 99)" stroke="#315be7"><rect x="-46" y="-58" width="92" height="116" rx="5" fill="white" stroke-width="2"/><path d="M-28-34H8M-28-10H28M-28 8H28M-28 26H14" stroke-width="6"/></g></g>
+<path d="M362 99H405M362 209H405M362 319H405" stroke="#244cee"/>
+<g fill="#244cee"><circle cx="362" cy="99" r="4"/><circle cx="362" cy="209" r="4"/><circle cx="362" cy="319" r="4"/></g>
+<g fill="#14203a" font-size="17" font-weight="bold"><text x="413" y="105">需求规格</text><text x="413" y="215">接口契约</text><text x="413" y="325">交付验证</text></g>
+</svg></figure>
+</section>
+<section id="method"><small>01 / WORKFLOW</small><h2>一个任务清单，如何交付？</h2>
+<div class="steps">
+<article><b>01 / SPEC</b><h3>写清验收条件</h3><p>用户可以新建任务。空标题不能提交，刷新后仍能看到已保存的任务。</p></article>
+<article><b>02 / CONTRACT</b><h3>先约定接口</h3><p>前后端共同约定新增任务的请求字段、成功响应和空标题的错误信息。</p></article>
+<article><b>03 / BUILD</b><h3>分工实现</h3><p>前端根据样例实现表单和列表，后端校验输入并保存任务。双方共用一份契约。</p></article>
+<article><b>04 / VERIFY</b><h3>联调与回归</h3><p>接入真实接口，验证空标题和刷新场景。把发现的缺陷补成回归用例。</p></article>
+</div></section>
+<section id="structure"><small>02 / STRUCTURE</small><h2>生成的项目里有什么？</h2>
+<div class="split">
+<pre>MyPlatform/
+├── <span>AGENTS.md</span>
+├── .codex/
+│   ├── config.toml
+│   └── agents/
+├── .agents/skills/
+│   └── ai-native-iteration/
+├── <span>MyPlatformFrontend/</span>
+├── <span>MyPlatformServer/</span>
+├── specs/feature.md
+└── contracts/openapi.yaml</pre>
+<div>
+<details open><summary>谁来做？ · AGENTS.md 与 .codex</summary><p>主会话担任 Lead，统筹需求、集成和验收。前端、后端、QA、Ops 四个角色按需参与。默认单 Agent，获授权后最多并行两个子 Agent。</p></details>
+<details><summary>怎么做？ · 迭代 Skill</summary><p>小改动直接验证，常规需求先写验收条件，跨端开发先定契约。涉及资金或敏感权限时，增加隔离演练和独立审查。</p></details>
+<details><summary>在哪里开发？ · Frontend 与 Server</summary><p>前后端目录各有一份编码规范。首次开发时选定技术栈，再分别配置运行、测试和构建命令。</p></details>
+<details><summary>如何验收？ · specs 与 contracts</summary><p>复制 feature.md 记录成功与失败场景，用 openapi.yaml 约定字段和响应。实现后逐项验证，报告未通过或未运行的检查。</p></details>
+</div></div></section>
+<section id="start"><small>03 / QUICK START</small><h2>一条命令生成模板</h2>
+<p>下载并解压仓库，在仓库根目录打开终端。使用 Python 3.9 或更新版本，无需额外安装依赖。将 MyPlatform 换成你的项目名，目标目录须为空或尚未创建。</p>
+<div class="terminal"><code id="cmd">python engineering-template/init.py ../MyPlatform</code><button id="copy" aria-live="polite">复制命令</button></div>
+<p>模板仅包含项目规范、配置和样例。用 Codex 打开生成的项目，检查并信任配置后，尝试输入下面的需求。</p>
+<blockquote>使用 $ai-native-iteration 开发任务清单。用 Vue 3 和 FastAPI 实现新建任务和查看列表，拒绝空标题，刷新后保留任务。请先确定验收条件与接口契约，完成后运行测试并报告结果。</blockquote>
+</section>
+</main>
+<footer><span>AI-Native-Engineering　·　MIT License</span><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const btn=document.querySelector('#copy'), cmd=document.querySelector('#cmd');
+btn.onclick=async()=>{
+ try{await navigator.clipboard.writeText(cmd.textContent);btn.textContent='已复制'}
+ catch{const selection=window.getSelection();selection.selectAllChildren(cmd);btn.textContent='请手动复制'}
+ setTimeout(()=>btn.textContent='复制命令',2500)
+}
+</script>
+</html>
