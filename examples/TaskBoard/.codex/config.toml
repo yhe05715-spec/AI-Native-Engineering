@@ -1,6 +1,6 @@
-# Lead 默认值。客户端显式选择优先。
+# Lead inherits the current model unless --models is selected.
 model_reasoning_effort = "low"
 
 [agents]
-max_concurrent_threads_per_session = 2
+max_concurrent_threads_per_session = 1
 max_depth = 1

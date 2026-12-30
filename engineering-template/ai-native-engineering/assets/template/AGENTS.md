@@ -1,9 +1,7 @@
 # {{project}} 研发约定
 
-主会话担任 Lead，负责理解需求、设计、集成、审查和验收。首次开发先确认目标用户、核心场景及技术栈，优先交付一条可运行的用户路径。技术选型明确后分别初始化 {{project}}Frontend 和 {{project}}Server，记录各自安装、运行、测试、构建命令。
-
-- 从 [需求演进台账](docs/README.md) 确认当前迭代。先读 spec.md 和 plan.md，再按用户指定范围核对 tasks.md。设计讨论与实施分开。新需求按 [四文件模板](docs/specs/_template.md) 建档，执行 .agents/skills/ai-native-iteration/SKILL.md。
-- 跨端先更新 contracts/openapi.yaml，约定权限、类型、可空性、单位与错误响应。用同一组样例做前端 Mock 和后端测试，最后真实联调。
-- 默认单 Agent，获授权后才按需并行，最多两个子 Agent。Frontend 和 Backend 各自负责同名项目，QA 验证，Ops 负责构建与交付。分配互不重叠的写入范围。
-- 按需读取上下文，优先使用本地脚本。简单任务优先经济模型 low，常规开发标准模型 low，复杂排错 medium，架构和关键风险用高级模型 medium 或 high。模型选择受当前工具支持限制。
-- 遵循技术栈官方编码规范，锁定依赖。只评测本轮新增或修改的功能，不自动运行往期回归。按影响执行适用的构建、静态检查及专项验证。更新 tasks.md、acceptance.md 与台账，复测追加脱敏证据，注明未执行项。
+1. Lead 是当前 Codex 主会话，负责需求、设计、前端与后端实现、修复和最终验收。先确认用户目标、技术栈与交付范围。讨论方案时不自动实施。
+2. 从 [需求台账](docs/README.md) 找到当前编号。阅读 spec.md、plan.md 并核对 tasks.md。新迭代用 python scripts/new_spec.py 001-create "创建任务"（替换编号与标题），按 [四文件模板](docs/specs/_template.md) 建档。已有任务接续原编号。
+3. 主会话遵循 {{project}}Frontend 与 {{project}}Server 的工程规范。跨端先更新 contracts/openapi.yaml，明确权限、类型和错误；按需加载上下文，优先执行本地脚本。记录各端运行、测试与构建命令。
+4. 仅将测试验证交给一名获授权的 QA 子 Agent。按任务和验收编号验证本轮新增或修改项，不自动运行往期回归。报告命令、结果、脱敏证据与未验证项。无法委派时主会话自测并注明。
+5. Lead 对照代码和证据逐项验收。失败则修复、定向复测，保留失败批次。同步 tasks.md、acceptance.md 和台账。区分真实与模拟结果，不把未验证项记为通过。最终验收由 Lead 决定，发布另需授权。

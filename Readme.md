@@ -1,5 +1,7 @@
 # AI-Native-Engineering · AI 原生软件工程
 
+[English](README.en.md) · **简体中文**
+
 **From Intent to Production, with AI.**
 
 从业务意图到生产交付，让 AI 参与软件工程的完整生命周期。
@@ -28,30 +30,26 @@ flowchart LR
 |---|---|---|
 | 先定义验收条件 | 同时写清成功与失败行为 | 仅对复杂改动单独写规格 |
 | 先约定接口 | 前后端复用契约和样例 | 避免两端反复猜测字段 |
-| 按风险分工 | Lead 统筹，Frontend、Backend、QA、Ops 按需参与 | 默认单 Agent，获授权后最多两个子 Agent 并行 |
+| 按风险分工 | Lead 在主会话实现前后端，QA 测试，Lead 验收 | 仅委派一个 QA，不重复传递开发上下文 |
 | 用工具验证 | 测试失败后修复、定向复测，记录未验证项 | 先用脚本定位失败，再按需扩大上下文 |
 | 按授权发布 | 高风险变更需独立审查，明确监控与回滚条件 | 把重复操作沉淀为脚本 |
 
 ## 安装 Codex Skill
 
-下载并解压仓库，在 Codex 里打开仓库，把下面这句话发给它。也可以手动复制目录。需要 Python 3.9+，无第三方依赖。
+只安装 **ai-native-engineering**。需要 Python 3.9+，不需要安装第三方包。
 
-> 请将 engineering-template/ai-native-engineering 整个文件夹复制到我的 ~/.agents/skills/ 下，保留隐藏文件。如果目标已存在，请先比较差异，不要覆盖。不要修改全局研发规则。
-
-独立 Skill 压缩包用户直接把解压出的 ai-native-engineering 放入同一位置。确认 ~/.agents/skills/ai-native-engineering/SKILL.md 存在。重新打开 Codex，在选定的空项目中输入：
-
-```text
-$ai-native-engineering 在当前目录初始化 AI-Native-Starter。先只生成模板。
-```
-
-也可一次提出业务目标：
+1. 将独立 Skill 压缩包解压到 `$CODEX_HOME/skills/`（默认 `~/.codex/skills/`）。如果下载了完整仓库，只复制 `engineering-template/ai-native-engineering/`。保留隐藏文件，已有安装先比较差异。
+2. 确认路径为 `~/.codex/skills/ai-native-engineering/SKILL.md`（自定义 CODEX_HOME 时使用对应路径）。重启 Codex，输入 `$ai-native-engineering` 确认可见。
+3. 在空目录或仅含 .git 的目录中发送以下需求。也可只要求初始化。
 
 ```text
-$ai-native-engineering 在当前空项目开发任务清单。用原生 HTML 和 Python SQLite。
-先写接口契约，再实现新增和查看。拒绝空标题，刷新后保留数据，运行测试。
+$ai-native-engineering 用中文初始化当前项目并开发任务清单。
+使用原生 HTML 和 Python SQLite。允许委派一名 QA 验证空标题及刷新持久化，最后由 Lead 验收。
 ```
 
-入口只接受显式调用。生成后在该项目用 $ai-native-iteration 继续迭代。其他项目不自动应用这套规则。若无需安装，可在仓库根目录执行 python engineering-template/init.py ../MyPlatform。目标须为新目录、空目录或仅含 .git 的目录。
+预期看到 docs/README.md 台账和首轮四份文档。Lead 在当前会话完成前后端。QA 返回测试证据，Lead 核对后报告通过、失败和未验证项。如果客户端不允许委派，Lead 明示自测。后续直接说“增加按标题筛选”，或显式使用同一个 Skill。不会生成第二个 Skill。
+
+手动生成中文或英文项目可执行 `python engineering-template/init.py ../MyPlatform --lang zh` 或改用 `--lang en`。
 
 ## 仓库与生成结果
 
@@ -68,7 +66,7 @@ AI-Native-Engineering/
 └── examples/TaskBoard/               已完成的独立案例
 ```
 
-默认继承模型。可选参数 --models 使用 Lead gpt-6.3-astra、前后端 gpt-6.2-sol、QA 和 Ops gpt-6-luna，均为 low。先确认账号支持。模型选择与角色加载受客户端和项目权限影响，模板不会强制动态切换模型。
+默认继承模型。可选参数 --models 使用 Lead gpt-6.3-astra、QA gpt-6-luna，均为 low。先确认账号支持。模型选择与角色加载受客户端和项目权限影响，模板不会强制动态切换模型。
 
 ## 持续迭代
 
@@ -112,6 +110,6 @@ docs/
 
 进入 [TaskBoard](examples/TaskBoard/) 阅读三轮迭代。可以让 Codex 接续已有任务：
 
-> $ai-native-iteration 阅读 003-sort 的 spec.md 和 plan.md，只评审 T01 的依赖与验收条件，不改业务代码。
+> $ai-native-engineering 阅读 003-sort 的 spec.md 和 plan.md，只评审 T01 的依赖与验收条件，不改业务代码。
 
 从仓库根目录运行 `python examples/TaskBoard/TaskBoardServer/server.py`，访问 http://127.0.0.1:8765 。本地演示支持创建与筛选，不包含排序、账号体系和生产部署。

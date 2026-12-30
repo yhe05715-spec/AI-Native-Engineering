@@ -65,10 +65,11 @@ footer{border-top:1px solid var(--line);padding:26px 0}
 #reader td,#reader th{padding:6px;border:1px solid var(--line);text-align:left}
 #reader h2{font-size:23px;line-height:1.4}
 @media(max-width:750px){#docs{grid-template-columns:1fr}#reader{padding:12px}}
+nav,.actions{flex-wrap:wrap}.terminal code{white-space:pre-wrap}#start h3{margin-top:24px}#start p{max-width:100%}#start a{color:var(--blue)}
 </style>
 <header id="top">
 <a class="brand" href="#top"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="#244cee" d="M0 9 16 0 32 9 16 18ZM0 17l5-3 11 6 11-6 5 3-16 9ZM0 25l5-3 11 6 11-6 5 3-16 9Z"/></svg>AI-Native-Engineering</a>
-<nav><a href="#method">研发流程</a><a href="#structure">完整案例</a><a href="#start">安装 Skill ↗</a></nav>
+<nav><a href="#method">研发流程</a><a href="#structure">完整案例</a><a href="#start">安装 Skill ↗</a><a href="index.en.html" lang="en" hreflang="en">English</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -98,15 +99,21 @@ footer{border-top:1px solid var(--line);padding:26px 0}
 <g fill="#14203a" font-size="17" font-weight="bold"><text x="413" y="105">需求规格</text><text x="413" y="215">接口契约</text><text x="413" y="325">交付验证</text></g>
 </svg></figure>
 </section>
-<section id="method"><small>01 / WORKFLOW</small><h2>一个任务清单，如何交付？</h2>
+<section id="start"><small>01 / QUICK START</small><h2>只装一个 Skill，开始第一个项目</h2>
+<h3>1. 安装</h3><p>准备 Python 3.9+。将独立 Skill 包解压到 <code>~/.codex/skills/</code>，或把仓库里的 <code>engineering-template/ai-native-engineering</code> 整个目录复制进去，保留隐藏文件。若自定义了 Codex 主目录，使用 <code>$CODEX_HOME/skills/</code>。<a href="Readme.md">查看说明 ↗</a></p>
+<h3>2. 复制第一条需求</h3><p>重启 Codex，打开空项目，输入 <code>$ai-native-engineering</code> 确认能找到它。若找不到，请检查 ai-native-engineering 目录下能否直接看到 SKILL.md。</p>
+<div class="terminal"><code id="cmd">$ai-native-engineering 在当前目录初始化中文项目，用 HTML、Python 和 SQLite 开发任务清单。允许一名 QA 验证空标题和刷新后数据保留，最后由 Lead 验收。</code><button id="copy" aria-live="polite">复制指令</button></div>
+<h3>3. 核对交付</h3><p>从 docs/README.md 进入第一轮的 acceptance.md，查看测试结果、失败记录和 Lead 的验收结论。下一轮直接说“增加标题筛选”即可。</p>
+<details><summary>不安装 Skill，直接生成模板</summary><code>python engineering-template/init.py ../MyPlatform --lang zh</code></details></section>
+<section id="method"><small>02 / WORKFLOW</small><h2>一个任务清单，如何交付？</h2>
 <div class="steps">
 <article><b>01 / SPEC</b><h3>写清验收条件</h3><p>用户可以新建任务。空标题不能提交，刷新后仍能看到已保存的任务。</p></article>
 <article><b>02 / CONTRACT</b><h3>先约定接口</h3><p>前后端共同约定新增任务的请求字段、成功响应和空标题的错误信息。</p></article>
-<article><b>03 / BUILD</b><h3>分工实现</h3><p>前端根据样例实现表单和列表，后端校验输入并保存任务。双方共用一份契约。</p></article>
-<article><b>04 / VERIFY</b><h3>本轮验收</h3><p>接入真实接口，验证空标题和刷新场景。只复测本轮变化，保留历次证据。</p></article>
+<article><b>03 / BUILD</b><h3>主会话开发两端</h3><p>Lead 在同一个 Codex 会话里实现表单、列表、输入校验与持久化，前后端共用接口样例。</p></article>
+<article><b>04 / VERIFY</b><h3>QA 验证，Lead 验收</h3><p>QA 提交实际测试结果。Lead 对照验收条件复核，修复后再定向验证，保留失败与复测记录。</p></article>
 </div>
-<p style="max-width:none">默认由一个 Agent 推进，先用本地脚本验证。跨端任务经授权后再并行。交付前按风险安排审查、发布与回滚，线上反馈进入下一轮验收条件。</p></section>
-<section id="structure"><small>02 / CASE STUDY</small><h2>TaskBoard · 三轮需求演进</h2>
+<p style="max-width:none">只安装一个 Skill。获授权后最多委派一名 QA，无法委派时由主会话自测并注明。</p></section>
+<section id="structure"><small>03 / CASE STUDY</small><h2>TaskBoard · 三轮需求演进</h2>
 <p style="max-width:none">先查台账，再按需求、方案、任务和验收查看每一轮。前两轮依据已有实现与本地证据整理，第三轮仅为设计草稿。</p>
 <div id="docs"><aside><b>docs/</b><button data-doc="README.md">README.md · 需求台账</button>
 <b>specs/</b><button data-doc="specs/_template.md">_template.md · 规范</button><details ><summary>001 新建 · 已验收</summary><button data-doc="specs/001-create/spec.md">spec.md · 需求规格</button><button data-doc="specs/001-create/plan.md">plan.md · 技术方案</button><button data-doc="specs/001-create/tasks.md">tasks.md · 开发任务</button><button data-doc="specs/001-create/acceptance.md">acceptance.md · 验收记录</button></details><details open><summary>002 筛选 · 已验收</summary><button data-doc="specs/002-search/spec.md">spec.md · 需求规格</button><button data-doc="specs/002-search/plan.md">plan.md · 技术方案</button><button data-doc="specs/002-search/tasks.md">tasks.md · 开发任务</button><button data-doc="specs/002-search/acceptance.md">acceptance.md · 验收记录</button></details><details ><summary>003 排序 · 草稿</summary><button data-doc="specs/003-sort/spec.md">spec.md · 需求规格</button><button data-doc="specs/003-sort/plan.md">plan.md · 技术方案</button><button data-doc="specs/003-sort/tasks.md">tasks.md · 开发任务</button><button data-doc="specs/003-sort/acceptance.md">acceptance.md · 验收记录</button></details></aside>
@@ -133,15 +140,6 @@ footer{border-top:1px solid var(--line);padding:26px 0}
 </section>
 <h3>运行完整案例</h3><p>在仓库根目录启动服务，打开 http://127.0.0.1:8765 查看已实现的创建与筛选。</p>
 <pre style="margin:16px 0 40px;white-space:pre-wrap;overflow-wrap:anywhere">python examples/TaskBoard/TaskBoardServer/server.py</pre>
-<section id="start"><small>03 / CODEX SKILL</small><h2>装一次，按项目启用</h2>
-<p>下载仓库后，将 <b>engineering-template/ai-native-engineering</b> 整个目录复制到 <b>~/.agents/skills/</b>。保留隐藏文件。独立 Skill 包可直接解压到此处。需要 Python 3.9+。</p>
-<h3>在 Codex 中调用</h3>
-<p>重新打开 Codex，进入选定的空项目，发送以下指令。入口仅在明确调用时启用。</p>
-<div class="terminal"><code id="cmd">$ai-native-engineering 在当前空目录初始化 AI-Native-Starter，只生成项目模板。</code><button id="copy" aria-live="polite">复制指令</button></div>
-<p>启动套件会写入项目级规范与迭代 Skill。接下来，可以用真实需求接替示例。</p>
-<blockquote>使用 $ai-native-iteration 开发任务清单。用原生 HTML 和 Python SQLite 实现新建和查看，拒绝空标题，刷新后保留任务。请先写验收条件与接口契约，完成后运行测试并报告结果。</blockquote>
-<details><summary>不安装 Skill，直接用命令行生成</summary><code>python engineering-template/init.py ../MyPlatform</code></details>
-</section>
 </main>
 <footer><span>AI-Native-Engineering　·　MIT License</span><a href="#top">回到顶部 ↑</a></footer>
 <template id="page-README.md"><h2>需求演进台账</h2>
