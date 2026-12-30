@@ -70,6 +70,22 @@ AI-Native-Engineering/
 
 默认继承模型。可选参数 --models 使用 Lead gpt-6.3-astra、前后端 gpt-6.2-sol、QA 和 Ops gpt-6-luna，均为 low。先确认账号支持。模型选择与角色加载受客户端和项目权限影响，模板不会强制动态切换模型。
 
+## 持续迭代
+
+每个业务能力独立维护。先读现行规格，按需查历史。内部重构与修复已有行为可以直接补回归测试。
+
+| 阶段 | TaskBoard 发生了什么 | 留下的证据 |
+| --- | --- | --- |
+| 001 | 新建任务、拒绝空白标题、刷新和重启后保留 | [第一轮快照](examples/TaskBoard/specs/changes/001-create/next.md) |
+| 002 | 追加本地标题筛选，接口不变，保留 AC-01 至 AC-03 | [第二轮验收](examples/TaskBoard/specs/changes/002-search/change.md) |
+| 下一轮 | 从包含 AC-01 至 AC-04 的现行规格继续，未验收前不更新现行版本 | [当前有效规格](examples/TaskBoard/specs/current/tasks.md) |
+
+在 TaskBoard 目录里对 Codex 说：
+
+> $ai-native-iteration 为 tasks 增加按创建顺序排序。沿用现有筛选与空标题规则，先列出变更和必须保留的验收场景。
+
+也可手动运行 python specs/change.py new 003-sort tasks。在新目录编辑 change.md 与 next.md，完成验证后记录证据并勾选验收项，再运行 python specs/change.py accept 003-sort。脚本只校验记录和基线，不执行测试。详见[变更指南](examples/TaskBoard/specs/README.md)。
+
 ## 完整案例
 
 [TaskBoard](examples/TaskBoard/) 展示从空模板到可运行应用的区别。标有 ★ 的文件在初始化之后实现或填充，生成新项目不会复制示例业务。
@@ -82,7 +98,10 @@ TaskBoard/
 │   └── agents/                             frontend、backend、qa、ops
 ├── .agents/skills/ai-native-iteration/
 │   └── SKILL.md                            项目迭代流程
-├── specs/feature.md                     ★  验收条件
+├── specs/
+│   ├── README.md、change.py                 迭代指南与命令
+│   ├── current/tasks.md                 ★  现行规格
+│   └── changes/                         ★  001-create、002-search
 ├── contracts/openapi.yaml               ★  GET 与 POST /tasks
 ├── TaskBoardFrontend/
 │   ├── AGENTS.md                           前端规范
@@ -102,4 +121,4 @@ python examples/TaskBoard/TaskBoardServer/server.py
 
 打开 [本地任务清单](http://127.0.0.1:8765)，添加一条任务，刷新确认仍在，再输入纯空格确认拒绝提交。按 Ctrl+C 停止。应用仅供本地演示，无鉴权。生产发布、监控和回滚需要结合具体项目配置。
 
-[验收场景](examples/TaskBoard/specs/feature.md) · [接口契约](examples/TaskBoard/contracts/openapi.yaml) · [前端](examples/TaskBoard/TaskBoardFrontend/index.html) · [后端](examples/TaskBoard/TaskBoardServer/server.py) · [测试](examples/TaskBoard/TaskBoardServer/test_tasks.py)
+[验收场景](examples/TaskBoard/specs/current/tasks.md) · [接口契约](examples/TaskBoard/contracts/openapi.yaml) · [前端](examples/TaskBoard/TaskBoardFrontend/index.html) · [后端](examples/TaskBoard/TaskBoardServer/server.py) · [测试](examples/TaskBoard/TaskBoardServer/test_tasks.py)

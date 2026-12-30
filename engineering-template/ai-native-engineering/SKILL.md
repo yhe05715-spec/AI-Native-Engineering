@@ -15,7 +15,7 @@ From Intent to Production, with AI.
 ## 选择操作
 
 - 如果用户只想了解框架，解释下方流程和生成内容，不写入项目。
-- 目标已有本框架的 AGENTS.md 与 .agents/skills/ai-native-iteration/SKILL.md 时，直接读取该项目规范及迭代 Skill，跳过初始化。
+- 目标已有本框架的 AGENTS.md 与 .agents/skills/ai-native-iteration/SKILL.md 时，跳过初始化。若旧版缺少 specs/change.py，在用户要求升级或迭代时只补入 assets/template/specs/ 下缺失的文件，保留原规格和自定义内容。再读取项目规范与迭代 Skill。
 - 初始化时使用用户指定路径，若用户指定当前项目就使用当前目录。没有给出可判断的目标时询问项目名或路径。目标非空时保护原文件，可在明确指定的新子目录创建，禁止自动覆盖或清空。
 - 对新目录、空目录或仅含 .git 的目录，运行 Python 3.9+ 命令。将尖括号替换为绝对路径，脚本位于本 Skill 内，目标路径相对于用户工作区解析。
 
@@ -29,6 +29,7 @@ python "<本 Skill 目录>/scripts/init.py" "<目标项目>"
 
 用户给出开发目标时，生成后直接读取项目的 AGENTS.md 与 .agents/skills/ai-native-iteration/SKILL.md，无需等新会话。当前会话不假定刚写入的角色配置已加载。
 
+0. 按 specs/README.md 管理持续迭代。先运行 python specs/change.py list，复用匹配草稿。行为变化用 new 建档，基于现行规格增量修改。旧版 feature.md 先核对实际行为，保留原件，用首轮变更建立已验证基线。新增与既有场景全部通过后记录证据并 accept。遇到旧基线冲突先合并并重新验证。
 1. 明确目标用户、最小可交付场景和技术栈。优先沿用用户选择。小修改直接实施验证。新功能先定义可观察的成功与失败条件。
 2. 跨端变更先更新 contracts/openapi.yaml，前后端共用例子。主会话负责统筹验收。默认单 Agent，按项目规范和用户授权选择角色，避免为简单任务创建多个会话。
 3. 实现一条完整用户路径。运行相关测试、构建和真实联调。高风险操作遵守项目审批约束。报告改动、实际验证、未执行项和风险。

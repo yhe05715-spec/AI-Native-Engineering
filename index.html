@@ -102,7 +102,12 @@ footer{border-top:1px solid var(--line);padding:26px 0}
 │   └── agents/
 ├── .agents/skills/
 │   └── ai-native-iteration/SKILL.md
-├── specs/<span>feature.md</span>
+├── specs/
+│   ├── change.py
+│   ├── current/<span>tasks.md</span>
+│   └── changes/
+│       ├── <span>001-create/</span>
+│       └── <span>002-search/</span>
 ├── contracts/<span>openapi.yaml</span>
 ├── TaskBoardFrontend/
 │   ├── AGENTS.md
@@ -115,8 +120,10 @@ footer{border-top:1px solid var(--line);padding:26px 0}
 <details open><summary>谁来做？ · AGENTS.md 与 .codex</summary><p>主会话担任 Lead，统筹需求、集成和验收。前端、后端、QA、Ops 四个角色按需参与。默认单 Agent，获授权后最多并行两个子 Agent。</p></details>
 <details><summary>怎么做？ · 迭代 Skill</summary><p>小改动直接验证，常规需求先写验收条件，跨端开发先定契约。涉及资金或敏感权限时，增加隔离演练和独立审查。</p></details>
 <details><summary>在哪里开发？ · Frontend 与 Server</summary><p>前后端目录各有一份编码规范。首次开发时选定技术栈，再分别配置运行、测试和构建命令。</p></details>
-<details><summary>如何验收？ · specs 与 contracts</summary><p>复制 feature.md 记录成功与失败场景，用 openapi.yaml 约定字段和响应。实现后逐项验证，报告未通过或未运行的检查。</p></details>
+<details><summary>如何验收？ · specs 与 contracts</summary><p>按能力读取 current 下的现行规格。每轮在 changes 保留变更原因、完整提案和回归结果，通过验收后更新现行规格。接口变化同步更新 openapi.yaml。</p></details>
 </div></div></section>
+<h3>第二轮迭代如何保留第一轮的成果？</h3>
+<p style="max-width:none">001 实现新增与查看，留下 AC-01 至 AC-03。002 在原规格上追加 AC-04 标题筛选。再次验证空白标题、创建与刷新持久化后，才将四条条件一起写入 current/tasks.md。后续变更从这份现行规格继续。</p>
 <h3>运行完整案例</h3>
 <p style="max-width:none">从仓库根目录先运行测试，再启动本地演示。访问 http://127.0.0.1:8765，添加任务后刷新，确认列表仍在。</p>
 <pre style="margin:16px 0 40px;white-space:pre-wrap;overflow-wrap:anywhere">python examples/TaskBoard/TaskBoardServer/test_tasks.py
