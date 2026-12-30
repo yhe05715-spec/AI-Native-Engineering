@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI-Native-Engineering · AI 原生软件工程"
+  short_description: "为新全栈项目生成研发规范，按接口契约开发并验证交付"
+  default_prompt: "使用 $ai-native-engineering 在当前空目录初始化全栈项目。"
+policy:
+  allow_implicit_invocation: false

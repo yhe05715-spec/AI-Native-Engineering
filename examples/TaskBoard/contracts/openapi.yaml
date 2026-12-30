@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info: {title: TaskBoard, version: 1.0.0}
+paths:
+  /tasks:
+    get:
+      responses:
+        '200':
+          description: 最新任务在前
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Task'}
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title: {type: string, description: 去除两端空白后长度为 1 至 100}
+      responses:
+        '201':
+          description: 已保存
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Task'}
+        '400':
+          description: 标题或请求不合法
+          content:
+            application/json:
+              example: {error: invalid_request}
+components:
+  schemas:
+    Task:
+      type: object
+      required: [id, title]
+      properties:
+        id: {type: integer}
+        title: {type: string}

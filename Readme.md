@@ -1,73 +1,105 @@
-# AI-Native-Engineering
+# AI-Native-Engineering · AI 原生软件工程
 
-**给从 0 到 1 的全栈项目一套可执行的 Codex 研发规范。** 用 Python 生成项目模板，让前后端共用验收条件与接口契约，再通过测试确认交付结果。只作用于选定的新项目。
+**From Intent to Production, with AI.**
 
-[快速开始](#快速开始) · [生成器](engineering-template/init.py) · [研发规范](engineering-template/template/AGENTS.md) · [迭代 Skill](engineering-template/template/.agents/skills/ai-native-iteration/SKILL.md) · [MIT](LICENSE)
+从业务意图到生产交付，让 AI 参与软件工程的完整生命周期。
 
-下载仓库后用浏览器打开 [index.html](index.html)，可离线浏览结构图、查看迭代示例并复制命令。GitHub 文件页展示 HTML 源码。
+将已有的软件工程最佳实践、AI Agent 协作和可执行工具结合起来，使其他开发者能够真正复用，同时兼顾研发质量与 AI 使用成本。
 
-## 如何协作
+[安装 Codex Skill](#安装-codex-skill) · [完整案例](#完整案例) · [启动套件](engineering-template/ai-native-engineering/) · [离线首页](index.html) · [MIT](LICENSE)
 
-以开发任务清单为例，先写下“空标题不能提交、刷新后任务仍在”，再约定请求字段和错误响应。前端用同一份样例开发，后端验证输入和持久化，最后用真实接口验收。
+## 从意图到交付
+
+**AI-Native-Engineering** 提供研发方法，**AI-Native-Starter** 把方法落到项目文件里。Codex 用户安装一个 Skill 即可按项目启用。框架不要求使用固定技术栈。
 
 ```mermaid
 flowchart LR
-    A[用户需求] --> B[规格与验收条件] --> C[API 契约]
+    A[业务意图] --> B[可验证的需求] --> C[接口契约]
     C --> D[前端交互]
     C --> E[后端实现]
-    D --> F[联调与测试]
+    D --> F[联调与回归]
     E --> F
-    F --> G[交付与反馈]
-    F -->|未通过| C
+    F -->|通过| G[授权发布与监控]
+    F -->|失败| H[修复并补测试] --> F
+    G -->|反馈| B
 ```
 
-小改动直接验证，常规功能先定验收条件，跨端变更先定契约。涉及资金、权限等高风险变更时增加独立审查与隔离演练。默认单 Agent，获得授权后再按需分工。
+| 工程决策 | 如何保证质量 | 如何控制 AI 成本 |
+|---|---|---|
+| 先定义验收条件 | 同时写清成功与失败行为 | 仅对复杂改动单独写规格 |
+| 先约定接口 | 前后端复用契约和样例 | 避免两端反复猜测字段 |
+| 按风险分工 | Lead 统筹，Frontend、Backend、QA、Ops 按需参与 | 默认单 Agent，获授权后最多两个子 Agent 并行 |
+| 用工具验证 | 测试失败后修复、回归，记录未验证项 | 先用脚本定位失败，再按需扩大上下文 |
+| 按授权发布 | 高风险变更需独立审查，明确监控与回滚条件 | 把重复操作沉淀为脚本 |
 
-## 仓库结构
+## 安装 Codex Skill
+
+下载并解压仓库，在 Codex 里打开仓库，把下面这句话发给它。也可以手动复制目录。需要 Python 3.9+，无第三方依赖。
+
+> 请将 engineering-template/ai-native-engineering 整个文件夹复制到我的 ~/.agents/skills/ 下，保留隐藏文件。如果目标已存在，请先比较差异，不要覆盖。不要修改全局研发规则。
+
+独立 Skill 压缩包用户直接把解压出的 ai-native-engineering 放入同一位置。确认 ~/.agents/skills/ai-native-engineering/SKILL.md 存在。重新打开 Codex，在选定的空项目中输入：
+
+```text
+$ai-native-engineering 在当前目录初始化 AI-Native-Starter。先只生成模板。
+```
+
+也可一次提出业务目标：
+
+```text
+$ai-native-engineering 在当前空项目开发任务清单。用原生 HTML 和 Python SQLite。
+先写接口契约，再实现新增和查看。拒绝空标题，刷新后保留数据，运行测试。
+```
+
+入口只接受显式调用。生成后在该项目用 $ai-native-iteration 继续迭代。其他项目不自动应用这套规则。若无需安装，可在仓库根目录执行 python engineering-template/init.py ../MyPlatform。目标须为新目录、空目录或仅含 .git 的目录。
+
+## 仓库与生成结果
 
 ```text
 AI-Native-Engineering/
-├── Readme.md
-├── index.html                  离线导览
-├── LICENSE
-└── engineering-template/
-    ├── init.py                  项目生成器
-    └── template/                可编辑的项目模板
+├── Readme.md、index.html、LICENSE
+├── engineering-template/
+│   ├── init.py                       命令行入口
+│   └── ai-native-engineering/        安装这个完整目录
+│       ├── SKILL.md                  Codex 执行说明
+│       ├── agents/openai.yaml        显式调用策略
+│       ├── scripts/init.py           AI-Native-Starter 生成器
+│       └── assets/template/          研发规范、角色、规格与契约
+└── examples/TaskBoard/               已完成的独立案例
 ```
-## 快速开始
 
-下载并解压完整仓库。在仓库根目录打开终端，使用 Python 3.9 或更新版本，无需安装依赖。
+默认继承模型。可选参数 --models 使用 Lead gpt-6.3-astra、前后端 gpt-6.2-sol、QA 和 Ops gpt-6-luna，均为 low。先确认账号支持。模型选择与角色加载受客户端和项目权限影响，模板不会强制动态切换模型。
+
+## 完整案例
+
+[TaskBoard](examples/TaskBoard/) 展示从空模板到可运行应用的区别。标有 ★ 的文件在初始化之后实现或填充，生成新项目不会复制示例业务。
+
+```text
+TaskBoard/
+├── AGENTS.md                               项目研发约定
+├── .codex/
+│   ├── config.toml                         推理与并发配置
+│   └── agents/                             frontend、backend、qa、ops
+├── .agents/skills/ai-native-iteration/
+│   └── SKILL.md                            项目迭代流程
+├── specs/feature.md                     ★  验收条件
+├── contracts/openapi.yaml               ★  GET 与 POST /tasks
+├── TaskBoardFrontend/
+│   ├── AGENTS.md                           前端规范
+│   └── index.html                       ★  表单与列表
+└── TaskBoardServer/
+    ├── AGENTS.md                           后端规范
+    ├── server.py                        ★  HTTP 服务与 SQLite 持久化
+    └── test_tasks.py                    ★  接口与重启回归测试
+```
+
+从仓库根目录依次运行：
 
 ```sh
-python engineering-template/init.py ../MyPlatform
+python examples/TaskBoard/TaskBoardServer/test_tasks.py
+python examples/TaskBoard/TaskBoardServer/server.py
 ```
 
-也可以使用 python3。目标须为新目录或空目录，名称支持中文、字母、数字、下划线和短横线。不会修改全局配置。生成器只写入规范、配置和样例，应用代码与测试由后续开发补齐。
+打开 [本地任务清单](http://127.0.0.1:8765)，添加一条任务，刷新确认仍在，再输入纯空格确认拒绝提交。按 Ctrl+C 停止。应用仅供本地演示，无鉴权。生产发布、监控和回滚需要结合具体项目配置。
 
-用 Codex 打开生成的 MyPlatform 根目录，审阅并信任项目配置后，试着输入：
-
-> 使用 $ai-native-iteration 开发任务清单。前端 Vue 3，后端 FastAPI。第一版只做新建任务和查看列表，标题不能为空，刷新后数据仍在。先写验收条件和接口契约，再实现并联调，给出本地运行命令和测试结果。
-
-## 生成内容
-
-| 文件或目录 | 用途 |
-| --- | --- |
-| AGENTS.md | 主会话担任 Lead，负责拆解与验收 |
-| MyPlatformFrontend/、MyPlatformServer/ | 两个独立工程的编码约定 |
-| specs/feature.md、contracts/openapi.yaml | 功能规格样本和空 API 契约 |
-| .agents/skills/ai-native-iteration/ | 小改直接验证，普通需求按规格实施，跨端先定契约，高风险增加独立审查 |
-| .codex/ | 4 个可选子角色，最多并发两个，默认 low 推理 |
-
-默认继承可用模型。确认账号支持下列模型后，可在初始化时选择预设：
-
-```sh
-python engineering-template/init.py ../AnotherProject --models
-```
-
-Lead 使用 gpt-6.3-astra，前后端使用 gpt-6.2-sol，QA 和 Ops 使用 gpt-6-luna。可编辑生成的 TOML。是否加载、模型选择及子 Agent 使用以客户端版本、项目权限和当前会话为准。模板不自动切换模型或启动子 Agent。
-
-## 自定义
-
-修改 engineering-template/template/ 中的文件再生成新项目。目录名中的 PROJECT 和正文中的 {{project}} 会替换为目标目录名。生成后的项目独立维护。
-
-MIT License
+[验收场景](examples/TaskBoard/specs/feature.md) · [接口契约](examples/TaskBoard/contracts/openapi.yaml) · [前端](examples/TaskBoard/TaskBoardFrontend/index.html) · [后端](examples/TaskBoard/TaskBoardServer/server.py) · [测试](examples/TaskBoard/TaskBoardServer/test_tasks.py)
