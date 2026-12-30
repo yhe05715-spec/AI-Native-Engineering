@@ -1,63 +1,63 @@
 # AI-Native-Engineering
 
-**English** · [简体中文](Readme.md) · [Codex Skill](engineering-template/ai-native-engineering/) · [Case study](examples/TaskBoard/) · [MIT](LICENSE)
+**English** · [简体中文](Readme.md) · [Skill source](engineering-template/ai-native-engineering/SKILL.md) · [TaskBoard](examples/TaskBoard/) · [MIT](LICENSE)
 
 **From Intent to Production, with AI.**
 
-AI-Native-Starter helps solo developers ship verifiable changes. One Codex session owns the UI and backend. A QA agent checks the change. Lead reviews the evidence and decides what is ready. Each iteration leaves four documents so a future session can resume the work.
+You are BigBoss. Bring an idea, confirm the scope and try the result. AI-Native-Starter uses one opt-in Codex Skill and three native roles.
 
-[![TaskBoard interaction and workflow](site/overview.en.png)](index.en.html)
-
-## Start with a real request
-
-**Install once.** Download the repository, open it in Codex and send the following prompt. Use Python 3.9 or later. No pip packages or running service are required.
+## Paste this into Codex
 
 ```text
-Copy engineering-template/ai-native-engineering into my Codex skills directory
-($CODEX_HOME/skills, normally ~/.codex/skills). Include hidden files. Stop on conflicts.
+Use $skill-installer to install the Skill at this URL. Preserve existing user settings.
+https://github.com/yhe05715-spec/AI-Native-Engineering/tree/main/engineering-template/ai-native-engineering
 ```
 
-If you have a standalone Skill ZIP, extract it into that directory instead. Check that the path ends in `skills/ai-native-engineering/SKILL.md`, then restart Codex.
+Use Codex with subagent support and Python 3.9+. No separate role installations are needed. If a previous version exists, compare local changes before replacing it. If the Skill does not appear, start a new session or restart Codex.
 
-**Start a project.** Choose a new directory. Standard metadata such as README.md, LICENSE, .git and .gitignore is preserved. The installer refuses to take over an existing application.
+## Bring an idea
+
+In a new project directory, try:
 
 ```text
-$ai-native-engineering Start an English project here with HTML, Python and SQLite.
-Build a task list. Reject blank titles and keep tasks after refresh.
-Delegate verification to one QA agent. Have Lead review the evidence.
+$ai-native-engineering I want a shared task list. Discuss who can edit it,
+what belongs in the first release and how we will verify it. Wait for my approval.
 ```
 
-**Continue in the same project.** Ask “Add a case-insensitive title filter and restore the full list when cleared.” A new capability gets a number. Small fixes can reuse an existing task. Verify only new or changed behavior.
+Once you agree on the scope:
 
-## Trace one decision
+```text
+Approved. Have DeveloperAgent build the agreed feature and QaAgent automate verification.
+Try the result yourself and give me a working local preview link.
+```
 
-Open [the local guide](index.en.html) with the site directory alongside it. Enter A, change the order, then clear the filter. The preview uses three in-memory items. The test observations come from a real local TaskBoard server.
+[![Interactive task list and workflow](site/overview.en.png)](index.en.html)
 
-| Question | Iteration 003 | Answer |
-|---|---|---|
-| What should happen? | [Spec](examples/TaskBoard/docs/specs/003-sort/spec.md) | AC-06 preserves order when clearing a filter. |
-| Why this design? | [Plan](examples/TaskBoard/docs/specs/003-sort/plan.md) | Sort a filtered copy without changing the API. |
-| Which tasks delivered it? | [Tasks](examples/TaskBoard/docs/specs/003-sort/tasks.md) | T01 adds the selector. T02 keeps both controls independent. |
-| What did QA observe? | [Acceptance](examples/TaskBoard/docs/specs/003-sort/acceptance.md) | A2/A1 → A1/A2 → A1/B/A2. Lead accepted this local behavior. |
+| Role | Project default | Reasoning | Responsibility |
+|---|---|---|---|
+| LeaderAgent · current session | gpt-6.3-astra | high | Discuss, plan, assign work, review evidence, use the preview and decide acceptance |
+| DeveloperAgent · developer | gpt-6.2-sol | high | Implement both sides, integrate, start the preview and fix defects |
+| QaAgent · qa | gpt-6.2-sol | medium | Write and run automated tests, send failures to the developer and retest |
 
-The guide summarizes the Chinese case files in English. Run `python examples/TaskBoard/TaskBoardServer/server.py` and visit http://127.0.0.1:8765/?lang=en for the local application. Do not expose this unauthenticated demo to the public.
+On failure, the same developer receives the failing criterion, reproduction steps and actual result. The same QA agent retests the fix. If direct messaging is unavailable, LeaderAgent relays the reports between sibling agents. When all applicable criteria pass, LeaderAgent checks the diff and tries the primary flow and a boundary case. Only then does BigBoss get a summary of at most 200 characters and a separate verified preview link. Deployment requires authorization.
 
-## Optional manual checks
+A project preset cannot switch a running Codex session. Select GPT-6.3-Astra / High in the client when required. Check access to both models and delegation. Missing capabilities are surfaced, never silently replaced with self-testing. Explicitly choose `--inherit-models` to use client models instead.
+
+## Follow the evidence
+
+[Framework iteration 002](docs/specs/002-native-team/acceptance.md) documents this release. The [TaskBoard case study](examples/TaskBoard/README.md) preserves the earlier development history. Open [index.en.html](index.en.html) locally alongside site/ to explore the interactive samples and English summaries. Launch the local demo with `python examples/TaskBoard/TaskBoardServer/server.py` and visit http://127.0.0.1:8765/?lang=en. The demo has no authentication.
+
+<details><summary>Manual commands</summary>
 
 ```sh
-# In the repo. Remove --dry-run to generate files.
+# Preview from this repository. Remove --dry-run to generate.
 python engineering-template/init.py ../MyApp --lang en --dry-run
-
-# In the generated project. Use the actual iteration ID.
+# From a generated project
 python scripts/new_spec.py create "Create tasks"
 python scripts/check_spec.py 001
 python scripts/check_spec.py 001 --ready
 ```
 
-Fill the spec, plan, task table and acceptance rows before checking links. The readiness check inspects task status and the latest evidence fields. It cannot run tests or judge their truth. Preserve failed attempts and append retests.
+[The English template](engineering-template/ai-native-engineering/assets/en/docs/specs/_template.md) creates spec.md, plan.md, tasks.md and acceptance.md. Checks focus on the changed iteration and the latest evidence. They do not run software tests or sign off on behalf of LeaderAgent. Maintainers can run `python -m unittest discover -s tests` and rebuild the offline reader with `python site/build_cases.py`.
 
-Lead handles both implementations. Only one QA agent can be delegated with permission. If unavailable, Lead discloses self-testing. Publishing needs separate authorization. Models are inherited by default. Use `--models` only if your account supports gpt-6.3-astra and gpt-6-luna. No automatic model upgrades.
-
-[English template](engineering-template/ai-native-engineering/assets/en/docs/specs/_template.md) · [Release evidence](docs/specs/001-starter/acceptance.md)
-
-Maintainers can run `python -m unittest discover -s tests` and refresh the offline reader with `python site/build_cases.py`.
+</details>

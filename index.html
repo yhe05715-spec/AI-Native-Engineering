@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="One Codex Skill for full-stack development. Follow a real change from request to QA evidence.">
+<meta name="description" content="用一个 Codex Skill 启用原生研发团队，从想法确认到全栈开发、自动化测试和体验验收。">
 <title>AI-Native-Engineering · AI 原生软件工程</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="site/guide.css">
@@ -17,10 +17,9 @@
 <main>
 <div class="hero wrap">
 <div class="intro">
-<div class="eyebrow"><i></i> AI-NATIVE-STARTER <span>/</span> CODEX SKILL</div>
-<h1>从一句需求<br>到<span class="mark">可验收</span>的代码</h1>
-<div class="tagline">From Intent to Production, with AI.</div>
-<p>一个人也能在 Codex 里完成全栈迭代。主会话负责前后端，QA 独立验证，最后由主会话对照证据验收。</p>
+<div class="eyebrow"><i></i> 一个 CODEX SKILL</div>
+<h1>从想法出发<br>交付<span class="mark">可体验版本</span></h1>
+<p>你是 BigBoss。和主会话确认方案后，由 Codex 原生子 Agent 实现前后端、编写并运行自动化测试，最后由主会话亲自体验。</p>
 <div class="actions"><a class="primary" href="#start">安装 Skill <span>↘</span></a><a class="ghost" href="#case">查看完整案例 <span>→</span></a></div>
 </div>
 <div class="demo">
@@ -35,29 +34,29 @@
 </div></div>
 <div class="hint"><svg viewBox="0 0 69 27"><path d="M2 5c12 21 49 20 64-1m-14 2 14-2-1 13"/></svg>试着筛选，再切换顺序</div>
 </div></div>
-<div class="band"><div class="wrap sequence">
-<div><small>01 / YOU</small><h3>说出预期</h3><p>想解决什么，怎么算成功。</p></div>
-<div><small>02 / LEAD</small><h3>定义并实现</h3><p>同一会话完成规格、契约和全栈代码。</p></div>
-<div><small>03 / QA</small><h3>验证本轮变化</h3><p>按验收编号记录实际操作与结果。</p></div>
-<div><small>04 / LEAD</small><h3>给出交付结论</h3><p>核对证据，修复失败项，明确未测范围。</p></div>
-</div></div>
+<section class="band" aria-label="团队与交付流程">
+<ol class="wrap sequence">
+<li><h2>BigBoss</h2><p>提出想法，与 LeaderAgent 讨论目标和范围，明确确认方案。</p></li>
+<li><h2>LeaderAgent</h2><p class="role-model"><code>gpt-6.3-astra · high</code></p><p>主会话在确认后编写 Spec、Plan，维护任务与验收记录，分派工作并把控质量。</p></li>
+<li><h2>DeveloperAgent</h2><p class="role-model"><code>gpt-6.2-sol · high</code></p><p>同一位开发 Agent 实现前端和后端，提交变更和复现步骤给 QaAgent。</p></li>
+<li><h2>QaAgent</h2><p class="role-model"><code>gpt-6.2-sol · medium</code></p><p>独立编写并运行自动化测试。失败返给同一位 DeveloperAgent，修复后追加复测记录。</p></li>
+</ol>
+<p class="wrap handoff">QA 通过后通知 LeaderAgent。LeaderAgent 亲自验证关键路径，交付已验证的体验链接和 200 字以内简报。</p>
+</section>
 <section id="start" class="wrap">
-<div class="eyebrow">01 / QUICK START</div>
 <h2>安装一次，按项目启用</h2>
 <div class="setup"><div class="directions">
-<h3>把 Skill 放进 Codex</h3>
-<p>需要 Python 3.9+。将独立压缩包解压到 <code>~/.codex/skills/</code>。自定义目录使用 <code>$CODEX_HOME/skills/</code>。保留隐藏文件。</p>
-<p>重启 Codex，在空项目中输入 <code>$ai-native-engineering</code> 确认能找到它。</p>
-<details><summary>我下载的是整个仓库</summary><p>在 Codex 打开仓库，复制右侧的安装指令。安装只需 <a href="engineering-template/ai-native-engineering/SKILL.md">ai-native-engineering</a> 文件夹。已有安装先比较差异。</p></details>
+<h3>在 Codex 发送安装指令</h3>
+<p>复制指令并发送给 Codex，从 <a id="skill-source" href="https://github.com/yhe05715-spec/AI-Native-Engineering/tree/main/engineering-template/ai-native-engineering">GitHub 的 Skill 目录</a>安装。</p>
+<p>安装后重启 Codex，在空项目中发送「第一个想法」开始讨论。准备实施时发送「确认方案」来初始化项目，需要 Python 3.9+。在受信任项目的新会话中可加载项目模型和角色配置。</p>
 </div>
-<div class="prompt"><div class="switch" id="prompts"><button>安装指令</button><button>第一个需求</button><button>下一轮</button></div>
+<div class="prompt"><div class="switch" id="prompts"><button>安装指令</button><button>第一个想法</button><button>确认方案</button><button>下一轮</button></div>
 <div class="terminal"><code id="command"></code><button id="copy">复制指令</button></div>
-<p id="note" aria-live="polite"></p></div>
+<p id="note"></p><span id="copy-status" class="visually-hidden" role="status"></span></div>
 </div></section>
 <section id="case" class="wrap">
-<div class="eyebrow">02 / FIELD NOTES</div>
 <h2>一条需求如何通过验收？</h2>
-<p>从左侧目录选一轮迭代，查看每一条验收条件如何对应到实现任务与测试结果。</p>
+<p>选择 TaskBoard 的一轮历史迭代，查看每条验收条件如何对应到实现任务与测试结果。</p>
 <div class="explorer">
 <aside aria-label="需求演进台账">
 <div class="path">TaskBoard / docs</div>
@@ -70,11 +69,11 @@
 </div>
 </section>
 <section id="guide" class="wrap">
-<div class="eyebrow">03 / PRACTICE</div>
 <h2>哪些事留给开发者？</h2>
-<details><summary>需要管理多个 Agent 或选择模型吗？</summary><p>主会话承担 Lead、前端与后端职责。只有验证阶段按权限委派一名 QA。无法委派时由 Lead 自测并注明。默认沿用可用模型，不自动升档。小修复接续原任务，只验证本轮新增或修改的行为。</p></details>
-<details><summary>什么时候新建四份文档？</summary><p>有独立用户目标的新功能才新建编号。Codex 先查看 docs/README.md，接着填写 spec、plan、tasks 和 acceptance。用脚本检查漏掉的验收编号、未完成任务与缺失证据。测试结果是否足以支持交付，由 Lead 判断。</p></details>
-<details><summary>会自动发布或改动其他项目吗？</summary><p>不会。只有选定的项目会写入规范。打包、发布和生产操作需单独授权。上方演示只使用三条内存样本，真实 TaskBoard 可在仓库根目录运行。</p><code>python examples/TaskBoard/TaskBoardServer/server.py</code><p>http://127.0.0.1:8765</p></details>
+<details><summary>需要管理多个 Agent 或选择模型吗？</summary><p>LeaderAgent 管理两名同级原生子 Agent，子 Agent 不再委派。上面的模型和推理等级是项目默认值，当前会话以 Codex 显示为准。模型或委派不可用时，LeaderAgent 会报告阻塞。</p></details>
+<details><summary>什么时候新建四份文档？</summary><p>BigBoss 确认新目标的方案后，LeaderAgent 在 <code>docs/README.md</code> 台账登记编号，并维护 Spec、Plan、Tasks 和 Acceptance。续做或返修沿用原编号。脚本检查引用、任务和最新证据字段，LeaderAgent 根据亲测给出验收结论。</p></details>
+<details><summary>怎样运行完整的 TaskBoard？</summary><p>上方用三条内存样本演示筛选和排序。要体验新增、筛选、排序和持久化，请在仓库根目录运行下面的命令，然后打开本地 TaskBoard。</p><code>python examples/TaskBoard/TaskBoardServer/server.py</code><p><a href="http://127.0.0.1:8765/">打开本地 TaskBoard ↗</a></p></details>
+<details><summary>谁决定发布？</summary><p>BigBoss 单独授权发布和生产操作。项目初始化只写入选定且符合条件的目录。</p></details>
 </section>
 </main>
 <footer class="wrap"><span>AI-Native-Engineering · MIT</span><a href="Readme.md">README ↗</a><a href="#top">回到顶部 ↑</a></footer>

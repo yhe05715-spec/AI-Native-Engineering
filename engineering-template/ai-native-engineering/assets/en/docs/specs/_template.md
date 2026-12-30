@@ -37,6 +37,10 @@ flowchart TD
 |---|---|---|---|---|
 | — | AC-01 | — | Not run | — |
 
-QA verifies the changed scope. Lead decides acceptance. Append retests without replacing past results. For AI evaluations, identify data snapshots, model and policy versions, and separate retrieval from generation metrics.
+QaAgent runs automation on the changed scope. LeaderAgent verifies the experience. Append retests without replacing past results. For AI evaluations, identify data snapshots, model and policy versions, and separate retrieval from generation metrics.
 
-Use Done for finished tasks. Report the observed result as PASS · observation, FAIL · observation, or Not run. Append retests in chronological order. Identify QA or Lead self-testing. Lead records the decision and scope below the table.
+Use Done for finished tasks. Report the observed result as PASS · observation, FAIL · observation, or Not run. Append retests in chronological order. Record the independent QA evidence and LeaderAgent's own observations separately.
+
+### LeaderAgent final review
+
+Record the verified preview URL and environment, primary flow, boundary check, observations, scope and decision. State any gaps explicitly.

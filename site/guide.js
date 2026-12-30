@@ -4,7 +4,7 @@ const en = document.documentElement.lang === 'en';
 const local = (zh, english) => en ? english : zh;
 const examples = [
   ['A1',local('整理需求','Define scope'),'09:10','#ffe69e'],
-  ['B',local('实现接口','Implement UI'),'11:20','#d0e8de'],
+  ['B',local('实现接口','Build endpoint'),'11:20','#d0e8de'],
   ['A2',local('验证交付','Verify results'),'15:40','#e0defb']
 ];
 let oldest = false;
@@ -31,14 +31,25 @@ find('#filter').oninput=renderDemo;
 find('#reset').onclick=()=>{oldest=false;find('#filter').value='';renderDemo()};
 renderDemo();
 
+const skillUrl = find('#skill-source').href;
 const prompts = en ? [
-  ['Copy engineering-template/ai-native-engineering into my Codex skills directory ($CODEX_HOME/skills, normally ~/.codex/skills). Include hidden files. Stop on conflicts. Do not change global settings.', 'Use this once from the downloaded repository. Skip it if you extracted the Skill ZIP.'],
-  ['$ai-native-engineering Start an English project in this folder. Build a task list in HTML, Python and SQLite. Reject blank titles and keep tasks after refresh. Delegate verification to one QA. Lead reviews the evidence.', 'In a new folder. Expect docs/README.md and the first four documents under docs/specs/.'],
-  ['Add a title filter. Ignore case and surrounding whitespace. Clearing the input must restore the list. Only test this change.', 'In the same project. No reinstall or new Skill needed.']
+  [`$skill-installer Install the ai-native-engineering Skill from the GitHub link below. If it is already installed, keep the existing files and report the conflict.\n${skillUrl}`,
+    'Send once in Codex, then restart Codex to discover the Skill.'],
+  ['$ai-native-engineering My idea is a task list in HTML, Python and SQLite that rejects blank titles and keeps tasks after refresh. Discuss the approach with me first. Wait for my explicit approval before creating the iteration files or implementing anything.',
+    'Use this to discuss the idea with LeaderAgent.'],
+  ['I approve the approach we discussed. Initialize an English project in this empty folder, create the iteration records, and implement the approved plan. I authorize delegation to DeveloperAgent and QaAgent. Please verify the experience after QA passes.',
+    'Send after agreeing on the plan. Follow progress in docs/README.md.'],
+  ['I’d like to filter tasks by title, ignoring case and surrounding whitespace. Clearing the input should restore the full list. Let’s agree on the approach before implementation.',
+    'Send in the same project to discuss a new iteration.']
 ] : [
-  ['请把 engineering-template/ai-native-engineering 整个目录复制到我的 Codex 技能目录（$CODEX_HOME/skills，默认 ~/.codex/skills）。保留隐藏文件，遇到同名文件先停止，不修改全局配置。','在下载好的仓库里发送。已解压独立 Skill 包可以跳过。'],
-  ['$ai-native-engineering 在当前目录初始化中文项目。用 HTML、Python 和 SQLite 做任务清单，拒绝空标题，刷新后保留任务。委派一名 QA 做验证，最后由 Lead 验收。','在新项目里发送。完成后从 docs/README.md 进入第一轮四份文档。'],
-  ['增加按标题筛选。忽略大小写和首尾空格，清空输入恢复全部任务。只验证这一轮的变化。','在同一个项目里直接说，不必再次安装或切换 Skill。']
+  [`$skill-installer 请从下面的 GitHub 链接安装 ai-native-engineering Skill。如果已有同名安装，请保留现有文件并报告冲突。\n${skillUrl}`,
+    '在 Codex 发送一次。重启 Codex 后即可找到 Skill。'],
+  ['$ai-native-engineering 我想用 HTML、Python 和 SQLite 做任务清单，拒绝空标题，刷新后保留任务。这轮只讨论方案，等我明确确认后再建档和开发。',
+    '用这条指令和 LeaderAgent 讨论想法。'],
+  ['我确认刚刚讨论的方案，授权委派 DeveloperAgent 和 QaAgent。请在这个空目录初始化中文项目，建档并按确认的方案开发。QA 通过后请亲自验证体验。',
+    '确认方案后发送，从 docs/README.md 台账跟踪本轮进度。'],
+  ['我想按标题筛选任务，忽略大小写和首尾空格，清空输入后恢复全部任务。先确认方案，再开始实现。',
+    '在同一个项目里发送，讨论下一轮迭代。']
 ];
 let timer;
 function selectPrompt(index){
@@ -47,17 +58,21 @@ function selectPrompt(index){
   find('#command').textContent=prompts[index][0];
   find('#note').textContent=prompts[index][1];
   find('#copy').textContent=local('复制指令','Copy prompt');
+  find('#copy-status').textContent='';
 }
 [...find('#prompts').children].forEach((b,i)=>b.onclick=()=>selectPrompt(i));
-selectPrompt(1);
+selectPrompt(0);
 find('#copy').onclick=async()=>{
+  let status;
   try{
     await navigator.clipboard.writeText(find('#command').textContent);
-    find('#copy').textContent=local('已复制','Copied');
+    status=local('已复制','Copied');
   }catch{
     window.getSelection().selectAllChildren(find('#command'));
-    find('#copy').textContent=local('已选中，请手动复制','Selected. Copy manually.');
+    status=local('已选中，请手动复制','Selected. Copy manually.');
   }
+  find('#copy').textContent=status;
+  find('#copy-status').textContent=status;
   clearTimeout(timer);
   timer=setTimeout(()=>find('#copy').textContent=local('复制指令','Copy prompt'),2500);
 };

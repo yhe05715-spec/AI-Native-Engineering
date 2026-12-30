@@ -6,18 +6,27 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 AC = re.compile(r"AC-[0-9]+")
 TASK = re.compile(r"T[0-9]+")
-EMPTY = {"", "-", "—", "tbd", "待填写", "待确认", "未执行", "not run"}
+EMPTY = {
+    "", "n/a", "none", "tbd", "todo", "pending", "placeholder", "not run",
+    "not tested", "blocked", "skipped", "待填写", "待确认", "待补充", "待验证",
+    "未执行", "未运行", "未测试", "阻塞", "跳过", "不适用",
+}
+PASS = re.compile(r"^(?:通过|PASS)[ ·。,.，:：–—-]+(.+)$", re.IGNORECASE)
+UNTESTED = re.compile(r"\b(?:tbd|not run|not tested)\b|待填写|未执行|未运行|未测试",
+                      re.IGNORECASE)
 
 
 def rows(text):
     """Read simple pipe tables as used in the four-file template."""
     for line in text.splitlines():
-        if line.strip().startswith("|"):
-            yield [v.strip() for v in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        line = line.strip()
+        if line.startswith("|"):
+            cells = line[1:].removesuffix("|")
+            yield [value.strip() for value in re.split(r"(?<!\\)\|", cells)]
 
 
 def missing(value):
-    return value.casefold() in EMPTY
+    return value.strip(" \t·。,.，:：–—-*_\x60").casefold() in EMPTY
 
 
 def check(folder, ledger, ready):
@@ -68,9 +77,10 @@ def check(folder, ledger, ready):
             row = latest[key]
             if len(row) != 5 or any(map(missing, row)):
                 errors.append(f"{key} incomplete evidence / 缺少实测证据")
-            elif not re.match(r"^(?:通过|PASS)[ ·。,.，:：-]+[^ ·。,.，:：-]", row[3], re.I) or any(
-                    token in row[3].lower() for token in ("待填写", "未执行", "tbd", "not run")):
-                errors.append(f"{key} needs PASS and observation / 最新记录须通过并给出观察值")
+            else:
+                passed = PASS.fullmatch(row[3])
+                if not passed or missing(passed[1]) or UNTESTED.search(passed[1]):
+                    errors.append(f"{key} needs PASS and observation / 最新记录须通过并给出观察值")
     plan = pages["plan"]
     if not plan.strip() or "待填写" in plan or "TBD" in plan:
         errors.append("plan.md incomplete / 方案未补齐")
@@ -80,7 +90,8 @@ def check(folder, ledger, ready):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("iteration", help="001 or 001-create")
-    parser.add_argument("--ready", action="store_true", help="Check task closure and latest evidence")
+    parser.add_argument("--ready", action="store_true",
+                        help="Check task closure and latest QA evidence fields")
     args = parser.parse_args()
     options = [f for f in (DOCS / "specs").iterdir() if f.is_dir()
                and args.iteration in (f.name, f.name.partition("-")[0])]
@@ -90,7 +101,8 @@ def main():
     problems = check(folder, (DOCS / "README.md").read_text(encoding="utf-8"), args.ready)
     if problems:
         parser.exit(1, "\n".join(problems) + "\n")
-    print(f"{folder.name} · {'evidence' if args.ready else 'links'} OK · Lead review required / 待 Lead 判断")
+    checked = "evidence fields" if args.ready else "links"
+    print(f"{folder.name} · {checked} OK · LeaderAgent review required / 待 LeaderAgent 终验")
 
 
 if __name__ == "__main__":

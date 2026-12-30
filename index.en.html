@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="One Codex Skill for full-stack development. Follow a real change from request to QA evidence.">
+<meta name="description" content="One Codex Skill for a native engineering team, from an approved idea to full-stack development, automated testing, and hands-on acceptance.">
 <title>AI-Native-Engineering · Codex Skill</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="site/guide.css">
@@ -17,9 +17,9 @@
 <main>
 <div class="hero wrap">
 <div class="intro">
-<div class="eyebrow"><i></i> AI-NATIVE-STARTER <span>/</span> CODEX SKILL</div>
-<h1>From Intent to<br>Production, <span class="mark">with AI.</span></h1>
-<p>One Codex Skill for solo developers. Build both sides of a feature in the same session, let QA verify it, then review the evidence before accepting the change.</p>
+<div class="eyebrow"><i></i> ONE CODEX SKILL</div>
+<h1>From idea to<br><span class="mark">a verified build</span></h1>
+<p>You're the BigBoss. Agree on the approach with the Codex main session, then native subagents build and test the change. The main session tries the result before delivery.</p>
 <div class="actions"><a class="primary" href="#start">Install Skill <span>↘</span></a><a class="ghost" href="#case">Explore the case <span>→</span></a></div>
 </div>
 <div class="demo">
@@ -34,29 +34,29 @@
 </div></div>
 <div class="hint"><svg viewBox="0 0 69 27"><path d="M2 5c12 21 49 20 64-1m-14 2 14-2-1 13"/></svg>Try filtering, then switch the order</div>
 </div></div>
-<div class="band"><div class="wrap sequence">
-<div><small>01 / YOU</small><h3>Describe the outcome</h3><p>Who needs it? What should they see?</p></div>
-<div><small>02 / LEAD</small><h3>Build both sides</h3><p>One session owns the spec, API, UI and server.</p></div>
-<div><small>03 / QA</small><h3>Test the change</h3><p>Check each criterion and report observations.</p></div>
-<div><small>04 / LEAD</small><h3>Review the evidence</h3><p>Fix failures, retest and state any gaps.</p></div>
-</div></div>
+<section class="band" aria-label="Team and delivery workflow">
+<ol class="wrap sequence">
+<li><h2>BigBoss</h2><p>Bring the idea, discuss the outcome and scope with LeaderAgent, and explicitly approve the approach.</p></li>
+<li><h2>LeaderAgent</h2><p class="role-model"><code>gpt-6.3-astra · high</code></p><p>The main session writes the Spec and Plan after approval, maintains the records, assigns work, and owns quality.</p></li>
+<li><h2>DeveloperAgent</h2><p class="role-model"><code>gpt-6.2-sol · high</code></p><p>One agent builds the frontend and backend, then hands the changes and reproduction steps to QaAgent.</p></li>
+<li><h2>QaAgent</h2><p class="role-model"><code>gpt-6.2-sol · medium</code></p><p>Independently writes and runs automated tests. Sends failures to the same DeveloperAgent and records retests after fixes.</p></li>
+</ol>
+<p class="wrap handoff">QaAgent reports passing tests to LeaderAgent, who tests the key user paths firsthand and shares a verified experience link with a summary capped at 200 Chinese characters.</p>
+</section>
 <section id="start" class="wrap">
-<div class="eyebrow">01 / QUICK START</div>
 <h2>Install once. Pick your projects.</h2>
 <div class="setup"><div class="directions">
-<h3>Give Codex the Skill</h3>
-<p>Use Python 3.9+. Extract the Skill ZIP into <code>~/.codex/skills/</code> or <code>$CODEX_HOME/skills/</code> if configured. Keep hidden files.</p>
-<p>Restart Codex and type <code>$ai-native-engineering</code> in a new project to check discovery.</p>
-<details><summary>Working from a repository download?</summary><p>Open the repository in Codex and copy the install prompt. You only need the <a href="engineering-template/ai-native-engineering/SKILL.md">ai-native-engineering</a> folder. Check for existing files before replacing them.</p></details>
+<h3>Send the install prompt to Codex</h3>
+<p>Copy the prompt into Codex to install directly from the <a id="skill-source" href="https://github.com/yhe05715-spec/AI-Native-Engineering/tree/main/engineering-template/ai-native-engineering">Skill directory on GitHub</a>.</p>
+<p>After installation, restart Codex and send the First idea prompt in an empty project. Once you're ready to proceed, send Approve the plan to initialize the project with Python 3.9+. Start a new session in the trusted project to load its model and role settings.</p>
 </div>
-<div class="prompt"><div class="switch" id="prompts"><button>Install</button><button>First request</button><button>Next change</button></div>
+<div class="prompt"><div class="switch" id="prompts"><button>Install</button><button>First idea</button><button>Approve the plan</button><button>Next change</button></div>
 <div class="terminal"><code id="command"></code><button id="copy">Copy prompt</button></div>
-<p id="note" aria-live="polite"></p></div>
+<p id="note"></p><span id="copy-status" class="visually-hidden" role="status"></span></div>
 </div></section>
 <section id="case" class="wrap">
-<div class="eyebrow">02 / FIELD NOTES</div>
 <h2>What does a verified change look like?</h2>
-<p>Follow one iteration from requirements to implementation tasks and observed results. The English view summarizes the original Chinese case files.</p>
+<p>Follow a recorded TaskBoard iteration from requirements to implementation tasks and observed results. The English view summarizes the original Chinese case files.</p>
 <div class="explorer">
 <aside aria-label="Iteration ledger">
 <div class="path">TaskBoard / docs</div>
@@ -69,11 +69,11 @@
 </div>
 </section>
 <section id="guide" class="wrap">
-<div class="eyebrow">03 / PRACTICE</div>
 <h2>What stays in your hands?</h2>
-<details><summary>Do I need to manage agents or models?</summary><p>Lead owns frontend and backend in the current session. Only QA is delegated, with permission. If unavailable, Lead discloses self-testing. Inherited models are the default.</p></details>
-<details><summary>When do I need four documents?</summary><p>Give a new outcome an iteration ID. Resume existing tasks for small fixes. Codex reads docs/README.md and updates a spec, plan, task list and acceptance record. The checker finds missing links and evidence. Lead judges whether results meet the criteria.</p></details>
-<details><summary>Will it deploy or affect my other projects?</summary><p>No. Only selected projects receive the files. Production actions require separate authorization. The interactive preview uses three in-memory examples. Run the real TaskBoard from the repository root.</p><code>python examples/TaskBoard/TaskBoardServer/server.py</code><p>http://127.0.0.1:8765/?lang=en</p></details>
+<details><summary>Do I need to manage agents or models?</summary><p>LeaderAgent manages two sibling subagents. Delegation ends at that level. The models and reasoning levels above are project defaults. Codex shows your current session's model. LeaderAgent reports any blocker with model access or delegation.</p></details>
+<details><summary>When do I need four documents?</summary><p>Once BigBoss approves the approach for a new outcome, LeaderAgent adds an iteration to the ledger in <code>docs/README.md</code> and maintains its Spec, Plan, Tasks, and Acceptance files. Follow-ups and fixes reuse the iteration. The checker validates links, tasks, and the latest evidence fields. LeaderAgent makes the acceptance decision after hands-on verification.</p></details>
+<details><summary>How do I run the full TaskBoard?</summary><p>The preview above illustrates filtering and sorting with three in-memory tasks. To try task creation, filtering, sorting, and persistence, run this from the repository root and open the local app.</p><code>python examples/TaskBoard/TaskBoardServer/server.py</code><p><a href="http://127.0.0.1:8765/?lang=en">Open local TaskBoard ↗</a></p></details>
+<details><summary>Who approves a release?</summary><p>BigBoss authorizes release and production actions separately. Initialization writes files only to the selected eligible directory.</p></details>
 </section>
 </main>
 <footer class="wrap"><span>AI-Native-Engineering · MIT</span><a href="README.en.md">README ↗</a><a href="#top">Back to top ↑</a></footer>
